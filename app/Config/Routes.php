@@ -9,6 +9,7 @@ $routes->setAutoRoute(true);
 
 $routes->get('/', 'Home::index');
 $routes->get('/home', 'Home::index');
+$routes->get('/pages/login', 'Login::index');
 $routes->get('/pages/about', 'Home::about');
 $routes->get('/pages/contact', 'Home::contact');
 
