@@ -1,0 +1,31 @@
+body {
+    font-family: 'system-ui', sans-serif;
+}
+
+.gradient {
+    background: linear-gradient(to bottom, #FFFFFF, #969673, #28514f);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.logo{
+    width: 155px;
+    height: auto;
+}
+
+h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 4.3rem;
+    font-style: italic;
+    color: #fff;
+}
+
+p {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.13rem;
+}
