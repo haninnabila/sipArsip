@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-
     <!-- My CSS -->
     <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -17,12 +16,12 @@
 <body class="gradient">
     <div class="container">
         <div class="row align-items-end" style="height: 100vh; padding-bottom: 100px;">
-            <div class="col d-flex flex-column text-center align-items-center">
+            <div class="col d-flex flex-column justify-content-center text-center align-items-center">
                 <img src="img/logo.png" alt="sipArsip Logo" class="logo img-fluid">
-                <h1 class="mt-2">sipArsip.</h1>
+                <h1 class="mt-2 head">sipArsip.</h1>
                 <p class="mb-3 text fw-light">Sistem Informasi Pengarsipan SPJ BPDAS Barito</p>
                 <div>
-                    <button class="btn btn-light" onclick="location.href='login.php'">Masuk Bang</button>
+                    <button class="btn btn-light" onclick="location.href='login.php'">Masuk</button>
                 </div>
             </div>
         </div>

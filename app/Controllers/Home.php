@@ -4,13 +4,44 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function index()
     {
-        return view('welcome_message');
+        $data = [
+            'title' => 'Home | SipArsip',
+        ];
+        return view('pages/home', $data);
     }
 
-    public function pages(): string
+    public function about()
     {
-        return view('pages');
+        $data = [
+            'title' => 'About | SipArsip',
+        ];
+        return view('pages/about', $data);
+    }
+
+    public function contact()
+    {
+        $data = [
+            'title' => 'Contact | SipArsip',
+        ];
+        return view('pages/contact', $data);
     }
 }
+
+// <?php
+
+// namespace App\Controllers;
+
+// class Home extends BaseController
+// {
+//     public function index(): string
+//     {
+//         return view('welcome_message');
+//     }
+
+//     public function pages(): string
+//     {
+//         return view('pages');
+//     }
+// }

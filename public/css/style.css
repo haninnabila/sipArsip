@@ -5,11 +5,6 @@ body {
 .gradient {
     background: linear-gradient(to bottom, #FFFFFF, #969673, #28514f);
     min-height: 100vh;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
 }
 
 .logo{
@@ -17,7 +12,7 @@ body {
     height: auto;
 }
 
-h1 {
+.head {
     font-family: 'Instrument Serif', serif;
     font-size: 4.3rem;
     font-style: italic;
