@@ -22,7 +22,7 @@
                 <h1 class="mt-2">sipArsip.</h1>
                 <p class="mb-3 text fw-light">Sistem Informasi Pengarsipan SPJ BPDAS Barito</p>
                 <div>
-                    <button class="btn btn-light" onclick="location.href='login.php'">Masuk</button>
+                    <button class="btn btn-light" onclick="location.href='login.php'">Masuk Bang</button>
                 </div>
             </div>
         </div>
