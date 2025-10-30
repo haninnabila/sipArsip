@@ -9,12 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-
     <!-- My CSS -->
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body class="gradient">
+<body>
     <?= $this->include('layout/navbar'); ?>
 
     <?= $this->renderSection('content'); ?>
