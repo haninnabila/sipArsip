@@ -10,20 +10,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <!-- My CSS -->
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="<?= base_url(); ?>/css/style.css">
 </head>
 
 <body class="gradient">
     <div class="container">
         <div class="row align-items-end" style="height: 100vh; padding-bottom: 10px;">
             <div class="col d-flex flex-column justify-content-center text-center align-items-center">
-                <img src="img/logo.png" alt="sipArsip Logo" class="logo img-fluid">
+                <img src="<?= base_url(); ?>/img/logo.png" alt="sipArsip Logo" class="logo img-fluid">
                 <h1 class="mt-2 head">sipArsip.</h1>
                 <p class="mb-4 fw-light">Sistem Informasi Pengarsipan SPJ BPDAS Barito</p>
                 <div>
-                    <button class="btn btn-outline-light mb-4" onclick="location.href='/pages/login'" style="--bs-btn-padding-x: 2.1rem;">Login</button>
+                    <button class="btn btn-outline-light mb-4" onclick="location.href='/auth/login'" style="--bs-btn-padding-x: 2.1rem;">Login</button>
                 </div>
-                <small class=" m-3 fw-lighter">Hak Cipta Dilindungi © 2025</small>
+                <small class=" m-3 fw-lighter">Hak Cipta Dilindungi © <?= date('Y'); ?></small>
             </div>
         </div>
     </div>

@@ -10,11 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <!-- My CSS -->
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="<?= base_url(); ?>/css/admin.css">
 </head>
 
 <body>
-    <?= $this->include('layout/navbar'); ?>
+    <?= $this->include('admin/layout/navbar'); ?>
 
     <?= $this->renderSection('content'); ?>
 

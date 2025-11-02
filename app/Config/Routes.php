@@ -7,11 +7,9 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->setAutoRoute(true);
 
-$routes->get('/', 'Home::index');
-$routes->get('/home', 'Home::index');
-$routes->get('/pages/login', 'Login::index');
-$routes->get('/pages/about', 'Home::about');
-$routes->get('/pages/contact', 'Home::contact');
+$routes->get('/', 'auth\LandingPage::index');
+$routes->get('/home', 'auth\LandingPage::index');
+$routes->get('/auth/login', 'auth\Login::index');
 
 $routes->get('/admin/dashboard', 'admin\Dashboard::index');
 
