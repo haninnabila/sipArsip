@@ -13,4 +13,12 @@ class LandingPage extends BaseController
         ];
         return view('auth/landingpage', $data);
     }
+
+    public function login()
+    {
+        $data = [
+            'title' => 'Login | SipArsip',
+        ];
+        return view('auth/login', $data);
+    }
 }

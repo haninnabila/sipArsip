@@ -1,100 +1,178 @@
+/* CSS DASHBOARD */
+
 /* sidebar */
 
 .logo {
     width: 60px;
     height: auto;
     margin-top: 20px;
-    margin-left: 20px;
+    margin-left: 35px;
     margin-right: 20px;
 }
 
 .head {
     font-family: 'Instrument Serif', serif;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     font-style: italic;
     color: #375b6b;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
 .divider {
     width: 100%;
-    border-top: 1px solid #0f0e0e;
+    border-top: 1.9px solid #dadcdd;
     margin: 1 rem 0;
 }
 
 body {
-    background-color: #f6fafb;
+    background: linear-gradient(to right, #e9eae7, #b6ccce);
+    color: #375b6b;
     font-family: 'Montserrat', sans-serif;
-    color: #263238;
 }
 
 .sidebar {
-    background-color: #ffffff;
-    border-right: 1px solid #dee2e6;
+    background-color: #ffffff;  opacity: 0.95;
     min-height: 100vh;
 }
 
 .nav-link {
-    color: #395b77;
-    font-weight: 500;
-    font-size: 15px;
+    color: #375b6b;
+    font-weight: 600;
+    font-size: 1.1rem;
     transition: 0.3s;
+    border-radius: 10px;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    background-color: #eaf2f5;
-    color: #1c364a;
-    border-radius: 8px;
+    background: linear-gradient(to left, #969673, #28514f);
+    color: #ffffff;
+}
+
+/* transisi panah dropdown */
+.nav-link[data-bs-toggle="collapse"] {
+    position: relative;
+    padding-right: 2rem;
+}
+
+.nav-link[data-bs-toggle="collapse"]::after {
+    content: '\f054';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+    color: #375b6b;
+}
+
+.nav-link[data-bs-toggle="collapse"]:not(.collapsed)::after {
+    transform: translateY(-50%) rotate(90deg);
+    color: #fff;
 }
 
 .sub-link {
-    color: #607d8b !important;
-    font-size: 14px;
-    padding: 4px 0 !important;
+    display: block;
+    color: #375b6b;
+    font-size: 0.97rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin: 3px 0;
+    text-decoration: none;
+    transform: translateX(-6px);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.35s ease;
 }
 
-.main-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.sub-link:hover,
+.sub-link.active {
+    background-color: #eeeeee;
+    opacity: 1;
+    font-weight: 600;
+    transform: translateX(6px);
 }
 
+ul#submenu1,
+ul#submenu2 {
+    padding-left: 1.5rem;
+}
+
+/* transisi collapse */
+.collapse {
+    position: relative;
+    transition: all 0.35s ease;
+    height: 0;
+    overflow: hidden;
+}
+
+.collapse.show {
+    height: auto;
+    transition: all 0.35s ease;
+}
+
+.collapse.show::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    bottom: 8px;
+    width: 1.8px;
+    background-color: #e0e3e5;
+    opacity: 1;
+}
+
+.nav .collapse ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav .collapse .sub-link {
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.25s ease;
+}
+
+.collapse.show .sub-link {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* content */
 .title {
     font-family: 'Instrument Serif', serif;
-    font-size: 32px;
+    font-size: 3.2rem;
     font-style: italic;
-    color: #2e4053;
-}
-
-.subtitle {
-    font-family: 'Instrument Serif', serif;
-    font-size: 26px;
-    color: #2e4053;
+    color: #375b6b;
 }
 
 .info {
-    color: #6c757d;
-    font-size: 14px;
+    color: #375b6b;
+    font-size: 1rem;
+    margin-top: 15px;
+    margin-bottom: 100px;
 }
 
-.archive-img {
-    width: 200px;
-    margin-top: 30px;
+.box-img {
+    width: 300px;
+    height: auto;
+    margin-bottom: 50px;
 }
 
 .link {
-    text-decoration: none;
     color: #395b77;
     font-weight: 500;
 }
 
 .link:hover {
     text-decoration: underline;
+    font-weight: 520;
 }
 
-.footer {
-    font-size: 13px;
-    color: #8c9ea3;
-    margin-top: 40px;
-}
+
+
+/* CSS HALAMAN UP/TUP */

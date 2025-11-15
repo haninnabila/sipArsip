@@ -1,4 +1,4 @@
-/* landing page & login */
+/* LANDING PAGE & LOGIN */
 
 .gradient {
     background: linear-gradient(to bottom, #FFFFFF, #969673, #28514f);
@@ -40,6 +40,16 @@ small {
     color: #fff;
     align-items: end;
     text-align: center;
+}
+
+.info {
+    color: #fff;
+    font-style: italic;
+    font-size : 0.8rem;
+    font-weight: 400;
+    opacity: 0.5;
+    display: flex;
+    margin-left: 6px;
 }
 
 .form-control {

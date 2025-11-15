@@ -7,11 +7,11 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->setAutoRoute(true);
 
-$routes->get('/', 'auth\LandingPage::index');
 $routes->get('/home', 'auth\LandingPage::index');
-$routes->get('/auth/login', 'auth\Login::index');
+$routes->get('/auth/login', 'auth\LandingPage::login');
 
-$routes->get('/admin/dashboard', 'admin\Dashboard::index');
-
-
-  
+$routes->get('/', 'admin\Dashboard::index');
+$routes->get('/admin/up_tup', 'admin\UpTup::index');
+$routes->get('/admin/ls', 'admin\Dashboard::ls');
+$routes->get('/admin/kkp', 'admin\Dashboard::kkp');
+$routes->get('/admin/roles', 'admin\Dashboard::roles');
