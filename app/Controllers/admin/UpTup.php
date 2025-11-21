@@ -16,19 +16,24 @@ class UpTup extends BaseController
     // Halaman UP/TUP
     public function index()
     {
-        $up_tup = $this->upTupModel->findAll();
+        $up_tup = $this->upTupModel->getAllData();
+        // $up_tup = $this->upTupModel->findAll();
         // dd($up_tup);
-        // $data['uptup'] = $upModel->getJoinedData();
 
         $data = [
             'title' => 'UP/TUP | SipArsip',
             'uptup' => $up_tup
         ];
 
-        if (empty($data['uptup'])) {
-            echo 'Data tidak ditemukan.';
-        }
-
         return view('admin/up_tup', $data);
+    }
+
+    public function create()
+    {
+        $data = [
+            'title' => 'Tambah Data UP/TUP',
+        ];
+
+        return view('admin/add_up', $data);
     }
 }

@@ -1,7 +1,7 @@
-<div class="container-fluid">
+<div class="container-fluid fixed-sidebar">
     <div class="row flex-nowrap">
         <!-- Sidebar -->
-        <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 sidebar d-flex flex-column align-items-center align-items-sm-start">
+        <div class="col-xl-2 px-sm-2 px-0 sidebar d-flex flex-column flex-shrink-0 p-3 glass-effect z-50">
             <a href="/" class="d-flex align-items-center mb-md-0 me-md-auto text-decoration-none logo-container">
                 <img src="<?= base_url(); ?>/img/logo.png" alt="Logo" class="img-fluid logo">
                 <span class="d-none d-sm-inline head">sipArsip.</span>
@@ -42,7 +42,7 @@
             </ul>
 
             <hr class="divider mt-auto">
-            <div class="dropdown pb-3 w-100 mb-2 text-center text-sm-start">
+            <div class="dropdown w-100 text-center text-sm-start">
                 <a href="#" class="d-flex align-items-center justify-content-center text-decoration-none text-dark dropdown-toggle"
                     id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
                     <img src="/img/ava.jpg" alt="user" width="32" height="32" class="rounded-circle me-3">
@@ -54,7 +54,7 @@
                     <li>
                         <hr class="dropdown-divider">
                     </li>
-                    <li><a class="dropdown-item text-danger" href="#">Keluar</a></li>
+                    <li><a class="dropdown-item text-danger" href="/">Keluar</a></li>
                 </ul>
             </div>
         </div>

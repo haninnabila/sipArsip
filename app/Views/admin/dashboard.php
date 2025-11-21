@@ -9,7 +9,7 @@
     <div class="container">
         <div class="row d-flex justify-content-between">
             <small class="col"><?= date('Y'); ?> © BPDAS BARITO</small>
-            <small class="col"><a href="#" class="link">Lihat Halaman Arsip ↗</a></small>
+            <small class="col"><a href="/admin/up_tup" class="link">Lihat Halaman Arsip ↗</a></small>
         </div>
     </div>
 </div>
