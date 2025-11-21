@@ -4,13 +4,16 @@ namespace App\Controllers\admin;
 
 use App\Controllers\BaseController;
 use App\Models\UpTupModel;
+use Config\Database;
 
 class UpTup extends BaseController
 {
     protected $upTupModel;
+    protected $db;
     public function __construct()
     {
         $this->upTupModel = new UpTupModel();
+        $this->db = Database::connect();
     }
 
     // Halaman UP/TUP
@@ -24,6 +27,14 @@ class UpTup extends BaseController
             'title' => 'UP/TUP | SipArsip',
             'uptup' => $up_tup
         ];
+
+        // Tambahkan ini saja
+        $data['kegiatans'] = $this->db->table('kegiatan')
+            ->select('kegiatan')
+            ->distinct()
+            ->orderBy('kegiatan', 'ASC')
+            ->get()
+            ->getResultArray();
 
         return view('admin/up_tup', $data);
     }
