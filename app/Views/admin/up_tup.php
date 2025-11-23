@@ -14,7 +14,7 @@
                 <div>
                     <div class="fw-bold fs-4">2025</div>
                     <div class="small"><strong>No. DRPP : </strong> [1 - 2] </div>
-                    <div class="small"><strong>No. Bukti : </strong>[1 - 53]</div>
+                    <div class="small"><strong>No. SPJ : </strong>[1 - 53]</div>
                     <div class="small">Total<strong> 26 </strong> arsip tersedia</div>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                                         Rp <?= number_format($u['jumlah'] ?? 0, 0, ',', '.') ?>
                                     </td>
                                     <td>
-                                        <a href="<?= base_url('admin/up_tup/detail/' . $u['file_path']); ?>" class="btn btn-info btn-sm" title="Download">
+                                        <a href="<?= base_url('/' . $u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank">
                                             <i class="fas fa-download"></i>
                                         </a>
                                         <a href="<?= base_url('admin/up_tup/edit/' . $u['id']); ?>" class="btn btn-warning btn-sm" title="Edit">
@@ -151,6 +151,26 @@
     </div>
 </div>
 
+<!-- NOTIFIKASI SUKSES -->
+<?php if (session()->has('success')): ?>
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle"></i> <?= session('success') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<!-- NOTIFIKASI ERROR VALIDASI -->
+<?php if (session()->has('errors')): ?>
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle"></i>
+        <ul class="mb-0">
+            <?php foreach (session('errors') as $error): ?>
+                <li><?= esc($error) ?></li>
+            <?php endforeach; ?>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
 <!-- FORM TAMBAH DATA SPJ -->
 <div class="form-overlay" id="addFormOverlay">
     <div class="form-card">
@@ -163,69 +183,74 @@
                 <?= csrf_field() ?>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Sumber Daya</label>
-                        <select name="kd_sd" required>
-                            <option value="">Pilih Kode PPK</option>
-                            <option value="RM">RM</option>
-                            <option value="PNP">PNP</option>
+                        <label for="kd_sd">Sumber Daya</label>
+                        <select id="kd_sd" name="kd_sd">
+                            <option value="">--Pilih Kode PPK--</option>
+                            <?php foreach ($sumberDaya as $sd): ?>
+                                <option value="<?= $sd['kd_sd']; ?>"><?= $sd['kd_sd'] ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Kode PPK</label>
-                        <select name="kd_ppk" required>
-                            <option value="">Pilih Kode PPK</option>
-                            <option value="PPK01">PPK01</option>
-                            <option value="PPK02">PPK02</option>
-                            <option value="PPK03">PPK03</option>
-                            <option value="PPK04">PPK04</option>
+                        <label for="kd_ppk">Kode PPK</label>
+                        <select id="kd_ppk" name="kd_ppk">
+                            <option value="">--Pilih Kode PPK--</option>
+                            <?php foreach ($ppk as $p): ?>
+                                <option value="<?= $p['kd_ppk'] ?>"><?= $p['kd_ppk'] ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>No. DRPP</label>
-                        <input type="text" name="no_drpp" required>
+                        <label for="no_drpp">No. DRPP</label>
+                        <input type="text" id="no_drpp" name="no_drpp">
                     </div>
                     <div class="form-group">
-                        <label>Bulan Realisasi</label>
-                        <input type="text" name="bln_rea" required>
+                        <label for="bln_rea">Bulan Realisasi</label>
+                        <input type="text" id="bln_rea" name="bln_rea">
                     </div>
                     <div class="form-group">
-                        <label>Cara Bayar</label>
-                        <input type="text" name="cara_bayar" required>
+                        <label for="cara_bayar">Cara Bayar</label>
+                        <input type="text" id="cara_bayar" name="cara_bayar">
                     </div>
                     <div class="form-group">
-                        <label>No. Bukti (SPJ)</label>
-                        <input type="text" name="no_spj" required>
+                        <label for="no_spj">No. Bukti (SPJ)</label>
+                        <input type="text" id="no_spj" name="no_spj">
                     </div>
                     <div class="form-group">
-                        <label>Tanggal SPJ</label>
-                        <input type="date" name="tgl_spj" required>
+                        <label for="tgl_spj">Tanggal SPJ</label>
+                        <input type="date" id="tgl_spj" name="tgl_spj">
                     </div>
                     <div class="form-group">
-                        <label>Akun</label>
-                        <input type="text" name="akun" required>
+                        <label for="akun">Akun</label>
+                        <input type="text" id="akun" name="akun">
                     </div>
                     <div class="form-group">
-                        <label>Penerima</label>
-                        <input type="text" name="penerima" required>
+                        <label for="penerima">Penerima</label>
+                        <input type="text" id="penerima" name="penerima">
                     </div>
                     <div class="form-group">
-                        <label>Kegiatan</label>
-                        <input type="text" name="kegiatan" required>
+                        <label for="kegiatan">--Kegiatan--</label>
+                        <select id="kegiatan" name="kegiatan">
+                            <option value="">Pilih Kegiatan</option>
+                            <?php foreach ($kegiatans as $k): ?>
+                                <option value="<?= $k['kegiatan'] ?>"><?= $k['kegiatan'] ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     <div class="form-group">
-                        <label>Uraian</label>
-                        <textarea name="uraian" rows="3" required></textarea>
+                        <label for="uraian">Uraian</label>
+                        <textarea id="uraian" name="uraian" rows="3"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>Jumlah (Rp)</label>
-                        <input type="number" name="jumlah" required>
+                        <label for="jumlah">Jumlah (Rp)</label>
+                        <input type="number" id="jumlah" name="jumlah">
                     </div>
                     <div class="form-group">
-                        <label>Upload File Scan SPJ (PDF)</label>
+                        <label for="file-path">Upload File Scan SPJ (PDF)</label>
                         <div class="file-upload">
                             <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2"></i>
                             <p class="text-muted">Klik untuk upload file PDF</p>
-                            <input type="file" name="file_spj" accept=".pdf" required style="opacity:0;position:absolute;inset:0;cursor:pointer;">
+                            <input type="file" id="file_path" name="file_path" style="opacity:0;position:absolute;inset:0;cursor:pointer;">
                         </div>
                     </div>
                 </div>

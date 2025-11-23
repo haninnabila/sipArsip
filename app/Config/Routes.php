@@ -12,7 +12,7 @@ $routes->get('/auth/login', 'auth\LandingPage::login');
 
 $routes->get('/', 'admin\Dashboard::index');
 $routes->get('/admin/up_tup', 'admin\UpTup::index');
-// $routes->get('/admin/add_up', 'admin\UpTup::create');
+$routes->post('admin/up_tup/store', 'admin\UpTup::store');
 
 
 $routes->get('/admin/ls', 'admin\Dashboard::ls');
