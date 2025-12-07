@@ -140,6 +140,5 @@ function renderTable() {
 // EVENT LISTENER SEARCH
 document.getElementById('tableSearch').addEventListener('keyup', renderTable);
 
-// INISIALISASI AWAL
 updateFilterButton();
 renderTable();

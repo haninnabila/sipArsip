@@ -2,7 +2,7 @@
 
 <?= $this->section('content'); ?>
 <!-- MAIN CONTENT -->
-<div class="col d-flex flex-column flex-grow-1 h-100">
+<div class="main-content d-flex flex-column flex-grow-1 h-100">
     <div class="up container-fluid ">
         <div class="row">
             <h1 class="heading">UP/TUP</h1>
@@ -243,7 +243,8 @@
                     </div>
                     <div class="form-group">
                         <label for="jumlah">Jumlah (Rp)</label>
-                        <input type="number" id="jumlah" name="jumlah">
+                        <input type="number" id="jumlah" name="jumlah" min="0" value="<?= old('jumlah') ?>"
+                            placeholder="Contoh: 1500000">
                     </div>
                     <div class="form-group">
                         <label for="file-path">Upload File Scan SPJ (PDF)</label>

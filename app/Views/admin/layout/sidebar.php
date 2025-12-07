@@ -1,52 +1,74 @@
-<div class="container-fluid fixed-sidebar">
-    <div class="row flex-nowrap">
+<div class="container-fluid px-0">
+    <div class="row g-0">
         <!-- Sidebar -->
-        <div class="col-xl-2 px-sm-2 px-0 sidebar d-flex flex-column flex-shrink-0 p-3 glass-effect z-50">
-            <a href="/" class="d-flex align-items-center mb-md-0 me-md-auto text-decoration-none logo-container">
+        <div class="sidebar d-flex flex-column flex-shrink-0">
+            <a href="/" class="d-flex align-items-center justify-content-center text-decoration-none">
                 <img src="<?= base_url(); ?>/img/logo.png" alt="Logo" class="img-fluid logo">
-                <span class="d-none d-sm-inline head">sipArsip.</span>
+                <span class="d-none d-sm-inline head ms-1">sipArsip.</span>
             </a>
             <hr class="divider">
-            <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100" id="menu">
-                <li class="nav-item w-100 mb-2">
-                    <a class="nav-link px-4 py-2 <?= url_is('/') ? 'active' : '' ?>" href="<?= base_url('/'); ?>">
-                        <i class="fas fa-home me-3"></i> <span class="d-none d-sm-inline">Beranda</span>
+
+            <ul class="nav flex-column px-1">
+                <!-- Dashboard -->
+                <li class="nav-group mb-1">
+                    <small>General</small>
+                </li>
+                <!-- Sub-menu Dashboard -->
+                <li class="nav-item">
+                    <a href="<?= base_url('/'); ?>" class="sub-link <?= url_is('/') ? 'active' : '' ?> px-4">
+                        <i class="fas fa-house-chimney me-1"></i> <span>Dashboard</span>
                     </a>
                 </li>
-                <li class="nav-item w-100 mb-2">
-                    <a href="#submenu1" data-bs-toggle="collapse" class="nav-link px-4 py-2 collapsed">
-                        <i class="fa-solid fa-box-archive me-3"></i> <span class="d-none d-sm-inline">Arsip</span>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/roles'); ?>" class="sub-link <?= url_is('admin/roles') ? 'active' : '' ?> px-4">
+                        <i class="fa-solid fa-user-group me-1"></i> <span>Users</span>
                     </a>
-                    <ul class="collapse nav flex-column ms-4" id="submenu1" data-bs-parent="#menu">
-                        <li><a href="<?= base_url('admin/up_tup'); ?>" class="sub-link <?= url_is('admin/up_tup') ? 'active' : '' ?>">UP/TUP</a></li>
-                        <li><a href="<?= base_url('admin/ls'); ?>" class="sub-link">LS Bendahara</a></li>
-                        <li><a href="<?= base_url('admin/kkp'); ?>" class="sub-link">KKP</a></li>
-                    </ul>
                 </li>
-                <li class="nav-item w-100 mb-2">
-                    <a href="#submenu2" data-bs-toggle="collapse" class="nav-link px-4 py-2 collapsed">
-                        <i class="fa-solid fa-file-import me-3"></i> <span class="d-none d-sm-inline">Laporan</span>
+
+                <!-- Menu Arsip  -->
+                <li class="nav-group mb-1 mt-3">
+                    <small>Arsip</small>
+                </li>
+                <!-- Sub-menu Arsip -->
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/up_tup'); ?>" class="sub-link <?= url_is('admin/up_tup') ? 'active' : '' ?> px-4">
+                        <i class="fa-regular fa-folder-open me-1"></i> <span>UP/TUP</span>
                     </a>
-                    <ul class="collapse nav flex-column ms-4" id="submenu2" data-bs-parent="#menu">
-                        <li><a href="#" class="sub-link">Cetak Semua</a></li>
-                        <li><a href="#" class="sub-link">Laporan UP/TUP</a></li>
-                        <li><a href="#" class="sub-link">Laporan LS Bendahara</a></li>
-                        <li><a href="#" class="sub-link">Laporan KKP</a></li>
-                    </ul>
                 </li>
-                <li class="nav-item w-100 mb-2">
-                    <a class="nav-link px-4 py-2 <?= url_is('admin/roles') ? 'active' : '' ?>" href="<?= base_url('admin/roles'); ?>">
-                        <i class="fa-solid fa-circle-info me-3"></i> <span class="d-none d-sm-inline">User Role's</span>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/ls'); ?>" class="sub-link px-4">
+                        <i class="fa-regular fa-folder-open me-1"></i> <span>LS Bendahara</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/kkp'); ?>" class="sub-link px-4">
+                        <i class="fa-regular fa-folder-open me-1"></i> <span>KKP</span>
+                    </a>
+                </li>
+
+                <!-- Menu Lainnya  -->
+                <li class="nav-group mb-1 mt-3">
+                    <small>Lainnya</small>
+                </li>
+                <!-- Sub-menu Lainnya -->
+                <li class="nav-item">
+                    <a href="#" class="sub-link px-4">
+                        <i class="fa-solid fa-id-card-clip me-1"></i> <span>PPK</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="sub-link px-4">
+                        <i class="fa-solid fa-seedling me-1"></i> <span>Kegiatan</span>
                     </a>
                 </li>
             </ul>
 
-            <hr class="divider mt-auto">
-            <div class="dropdown w-100 text-center text-sm-start">
+            <hr class="divider mt-auto mb-3">
+            <div class="dropdown px-1 pb-1">
                 <a href="#" class="d-flex align-items-center justify-content-center text-decoration-none text-dark dropdown-toggle"
                     id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="/img/ava.jpg" alt="user" width="32" height="32" class="rounded-circle me-3">
-                    <span class="d-none d-sm-inline">Hanin Nabila</span>
+                    <img src="/img/ava.jpg" alt="user" width="32" height="36" class="rounded-circle me-3">
+                    <span class="d-none d-sm-inline fw-bold">Hanin Nabila</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-light shadow">
                     <li><a class="dropdown-item" href="#">Edit Profil</a></li>
@@ -58,3 +80,4 @@
                 </ul>
             </div>
         </div>
+        <!-- akhir sidebar -->

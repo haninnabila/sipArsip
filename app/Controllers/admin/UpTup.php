@@ -63,7 +63,7 @@ class UpTup extends BaseController
             'penerima'    => 'required',
             'kegiatan'    => 'required',
             'uraian'      => 'required',
-            'jumlah'      => 'required|integer',
+            'jumlah'      => 'required|numeric|greater_than[0]',
             'file_path'   => 'uploaded[file_path]|max_size[file_path,102400]|ext_in[file_path,pdf]' // 100MB
         ])) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
