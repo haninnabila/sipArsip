@@ -20,7 +20,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="<?= base_url('admin/roles'); ?>" class="sub-link <?= url_is('admin/roles') ? 'active' : '' ?> px-4">
+                    <a href="<?= base_url('admin/users'); ?>" class="sub-link <?= url_is('admin/users') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-user-group me-1"></i> <span>Users</span>
                     </a>
                 </li>
@@ -36,28 +36,38 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="<?= base_url('admin/ls'); ?>" class="sub-link px-4">
+                    <a href="<?= base_url('admin/ls'); ?>" class="sub-link <?= url_is('admin/ls') ? 'active' : '' ?> px-4">
                         <i class="fa-regular fa-folder-open me-1"></i> <span>LS Bendahara</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="<?= base_url('admin/kkp'); ?>" class="sub-link px-4">
+                    <a href="<?= base_url('admin/kkp'); ?>" class="sub-link <?= url_is('admin/kkp') ? 'active' : '' ?> px-4">
                         <i class="fa-regular fa-folder-open me-1"></i> <span>KKP</span>
                     </a>
                 </li>
 
-                <!-- Menu Lainnya  -->
+                <!-- Menu Setup  -->
                 <li class="nav-group mb-1 mt-3">
-                    <small>Lainnya</small>
+                    <small>Setup</small>
                 </li>
-                <!-- Sub-menu Lainnya -->
+                <!-- Sub-menu Setup -->
                 <li class="nav-item">
-                    <a href="#" class="sub-link px-4">
+                    <a href="#" class="sub-link <?= url_is('admin/ordner') ? 'active' : '' ?> px-4">
+                        <i class="fa-solid fa-folder-closed me-1"></i></i></i> <span>Ordner</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="sub-link <?= url_is('admin/drpp') ? 'active' : '' ?> px-4">
+                        <i class="fa-solid fa-money-check me-1"></i></i></i> <span>DRPP</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/ppk'); ?>" class="sub-link <?= url_is('admin/ppk') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-id-card-clip me-1"></i> <span>PPK</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="sub-link px-4">
+                    <a href="#" class="sub-link <?= url_is('admin/kegiatan') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-seedling me-1"></i> <span>Kegiatan</span>
                     </a>
                 </li>
@@ -68,15 +78,27 @@
                 <a href="#" class="d-flex align-items-center justify-content-center text-decoration-none text-dark dropdown-toggle"
                     id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
                     <img src="/img/ava.jpg" alt="user" width="32" height="36" class="rounded-circle me-3">
-                    <span class="d-none d-sm-inline fw-bold">Hanin Nabila</span>
+                    <span class="d-none d-sm-inline fw-bold">Sucipto</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-light shadow">
-                    <li><a class="dropdown-item" href="#">Edit Profil</a></li>
-                    <li><a class="dropdown-item" href="#">Pengaturan</a></li>
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2">
                     <li>
-                        <hr class="dropdown-divider">
+                        <a class="dropdown-item py-2 px-3 d-flex align-items-center" href="#">
+                            <i class="fas fa-user-edit me-3 text-primary"></i> Edit Profil
+                        </a>
                     </li>
-                    <li><a class="dropdown-item text-danger" href="/">Keluar</a></li>
+                    <li>
+                        <a class="dropdown-item py-2 px-3 d-flex align-items-center" href="#">
+                            <i class="fas fa-cog me-3 text-secondary"></i> Pengaturan
+                        </a>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider my-1">
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-1 px-3 text-danger fw-semibold d-flex align-items-center" href="/">
+                            <i class="fas fa-sign-out-alt me-3"></i> Keluar
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>

@@ -38,7 +38,22 @@ class UpTup extends BaseController
                 ->orderBy('kd_ppk')
                 ->get()->getResultArray(),
 
-            // Untuk filter kegiatan di modal
+            // Untuk filter
+            'tahuns' => $this->upTupModel->select('YEAR(tgl_spj) as tahun')
+                ->distinct()
+                ->orderBy('tahun', 'DESC')
+                ->findAll(),
+
+            'sumberDanas' => $this->db->table('sd')
+                ->select('kd_sd')
+                ->orderBy('kd_sd')
+                ->get()->getResultArray(),
+
+            'ppksFilter' => $this->db->table('ppk')
+                ->select('kd_ppk')
+                ->orderBy('kd_ppk')
+                ->get()->getResultArray(),
+
             'kegiatans' => $this->db->table('kegiatan')
                 ->select('kegiatan')
                 ->distinct()

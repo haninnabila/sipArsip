@@ -15,6 +15,10 @@ $routes->get('/admin/up_tup', 'admin\UpTup::index');
 $routes->post('admin/up_tup/store', 'admin\UpTup::store');
 
 
-$routes->get('/admin/ls', 'admin\Dashboard::ls');
-$routes->get('/admin/kkp', 'admin\Dashboard::kkp');
-$routes->get('/admin/roles', 'admin\Dashboard::roles');
+$routes->get('/admin/ls', 'admin\Ls::index');
+
+$routes->get('/admin/kkp', 'admin\Kkp::index');
+
+$routes->get('/admin/users', 'admin\Users::index');
+
+$routes->get('/admin/ppk', 'admin\Ppk::index');

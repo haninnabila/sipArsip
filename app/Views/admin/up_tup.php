@@ -19,108 +19,145 @@
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-3 mb-4">
-                <div class="position-relative flex-grow-1" style="max-width: 300px;">
+                <div class="position-relative flex-grow-1" style="max-width: 280px;">
                     <input type="text" id="tableSearch" class="form-control form-control-lg ps-5"
-                        placeholder="Cari SPJ..." autocomplete="off">
+                        placeholder="Cari SPJ" autocomplete="off">
                     <i class="fas fa-search position-absolute ms-3 top-50 translate-middle-y text-muted"></i>
                     <small class="text-muted position-absolute end-0 top-50 translate-middle-y pe-3"
                         id="searchInfo">Tersedia: <?= count($uptup) ?> SPJ</small>
                 </div>
-                <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#filterModal">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
                     <i class="fas fa-filter"></i> Filter
                 </button>
-                <button type="button" class="btn btn-secondary" id="openAddForm">
+                <button type="button" class="btn btn-dark" id="openAddForm">
                     <i class="fas fa-plus"></i> Tambah Data SPJ
                 </button>
             </div>
-            <!-- GANTI MODAL INI (yang sekarang kosong atau isinya filter lain) -->
-            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-scrollable modal-lg">
-                    <div class="modal-content rounded-4 shadow-lg">
-                        <div class="modal-header bg-dark text-white">
-                            <h5 class="modal-title" id="filterModalLabel">
-                                <i class="fas fa-list-check me-2"></i>Filter Berdasarkan Kegiatan
-                            </h5>
-                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <!-- Check All -->
-                            <div class="form-check mb-3">
-                                <input class="form-check-input" type="checkbox" id="checkAllKegiatan">
-                                <label class="form-check-label fw-bold" for="checkAllKegiatan">
-                                    Pilih Semua / Batal Pilih Semua
-                                </label>
-                            </div>
-                            <hr>
 
-                            <!-- Daftar Checkbox Kegiatan -->
-                            <div class="row">
-                                <?php foreach ($kegiatans as $k):
-                                    $keg = htmlspecialchars($k['kegiatan']);
-                                ?>
-                                    <div class="col-md-6">
-                                        <div class="form-check mb-2">
-                                            <input class="form-check-input kegiatan-checkbox" type="checkbox"
-                                                value="<?= $keg ?>" id="keg_<?= md5($keg) ?>">
-                                            <label class="form-check-label" for="keg_<?= md5($keg) ?>">
-                                                <?= $keg ?>
-                                            </label>
-                                        </div>
-                                    </div>
-                                <?php endforeach; ?>
+            <!-- FILTER MODAL -->
+            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content rounded-4 shadow-lg border-0">
+                        <div class="modal-header" style="background: linear-gradient(90deg, #28514f 0%, #52695eff 100%); color: white;">
+                            <h5 class="modal-title fw-bold" id="filterModalLabel">Filter Berdasarkan</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body py-4">
+                            <!-- TAHUN -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark">Tahun:</label>
+                                <select class="form-select form-select-lg shadow-sm" id="filterTahun" style="height: 56px;">
+                                    <option value="">-- Pilih Tahun --</option>
+                                    <?php
+                                    $currentYear = date('Y');
+                                    $startYear = 2024;
+                                    $availableYears = array_column($tahuns, 'tahun');
+                                    $allYears = range($startYear, $currentYear);
+                                    rsort($allYears);
+                                    foreach ($allYears as $year):
+                                    ?>
+                                        <option value="<?= $year ?>"><?= $year ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+
+                            <!-- SUMBER DANA -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark">Sumber Dana:</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <?php foreach ($sumberDanas as $sd): ?>
+                                        <button type="button" class="pill-btn-modern sd-btn" data-value="<?= $sd['kd_sd'] ?>">
+                                            <i class="fa-solid fa-plus me-1"></i> <?= $sd['kd_sd'] ?>
+                                        </button>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+
+                            <!-- PPK (Seksi) -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark">PPK (Seksi):</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <?php foreach ($ppksFilter as $p): ?>
+                                        <button type="button" class="pill-btn-modern ppk-btn" data-value="<?= $p['kd_ppk'] ?>">
+                                            <i class="fa-solid fa-plus me-1"></i> <?= $p['kd_ppk'] ?>
+                                        </button>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+
+                            <!-- KEGIATAN -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark">Kegiatan:</label>
+                                <select class="form-select form-select-lg shadow-sm" id="filterKegiatan" style="height: 56px;">
+                                    <option value="">-- Pilih Kegiatan --</option>
+                                    <?php foreach ($kegiatans as $k): ?>
+                                        <option value="<?= htmlspecialchars($k['kegiatan']) ?>"><?= htmlspecialchars($k['kegiatan']) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                            <button type="button" class="btn btn-success" id="applyFilterKegiatan" data-bs-dismiss="modal">
-                                Terapkan Filter
-                            </button>
+
+                        <!-- Footer Modal -->
+                        <div class="modal-footer border-0 pt-3">
+                            <div class="d-flex justify-content-between w-100">
+                                <button type="button" class="btn btn-outline-danger" id="clearAllFilters">
+                                    <i class="fa-regular fa-trash-can me-1"></i> Hapus filter
+                                </button>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                    <button type="button" class="btn btn-success" id="applyFilterKegiatan" data-bs-dismiss="modal">
+                                        Terapkan Filter
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+
             <!-- TABEL DATA UP/TUP -->
             <div class="table-container-wrapper flex-fill d-flex flex-column">
                 <div class="table-responsive table-scroll-container flex-fill">
                     <table class="table table-sm table-hover table-fixed mb-0" id="dataTable" width="100%" cellspacing="0">
                         <thead>
                             <tr>
-                                <th scope="col">No.</th>
-                                <th scope="col">SD</th>
-                                <th scope="col">PPK</th>
-                                <th scope="col">No. DRPP</th>
-                                <th scope="col">Bln Rea</th>
-                                <th scope="col">Cara Bayar</th>
-                                <th scope="col">No. Bukti</th>
-                                <th scope="col">Tanggal</th>
-                                <th scope="col">Akun</th>
-                                <th scope="col">Penerima</th>
-                                <th scope="col">Kegiatan</th>
-                                <th scope="col">Uraian</th>
-                                <th scope="col">Jumlah</th>
-                                <th scope="col">Action</th>
+                                <th scope="col" class="col-one">No.</th>
+                                <th scope="col" class="col-one">SD</th>
+                                <th scope="col" class="col-one">PPK</th>
+                                <th scope="col" class="col-one">No. DRPP</th>
+                                <th scope="col" class="col-one">Bln Rea</th>
+                                <th scope="col" class="col-one">Cara Bayar</th>
+                                <th scope="col" class="col-one">No. Bukti</th>
+                                <th scope="col" class="col-two">Tanggal</th>
+                                <th scope="col" class="col-two">Akun</th>
+                                <th scope="col" class="col-three">Penerima</th>
+                                <th scope="col" class="col-three">Kegiatan</th>
+                                <th scope="col" class="col-four">Uraian</th>
+                                <th scope="col" class="col-five">Jumlah</th>
+                                <th scope="col" class="col-six">Action</th>
                             </tr>
                         </thead>
-                        <tbody id="tableBody" class="text-center">
+                        <tbody id="tableBody">
                             <?php $no = 1; ?>
                             <?php foreach ($uptup as $u): ?>
                                 <tr>
-                                    <th scope="row"><?= $no++; ?>.</th>
-                                    <td><?= $u['kd_sd'] ?></td>
-                                    <td><?= $u['kd_ppk'] ?></td>
-                                    <td><?= $u['no_drpp'] ?></td>
-                                    <td><?= $u['bln_realisasi'] ?></td>
-                                    <td><?= $u['cara_bayar'] ?></td>
-                                    <td><?= $u['no_spj'] ?></td>
-                                    <td><?= $u['tgl_spj'] ?></td>
-                                    <td><?= $u['akun'] ?></td>
-                                    <td><?= $u['penerima'] ?></td>
-                                    <td><?= $u['kegiatan'] ?></td>
-                                    <td><?= $u['uraian'] ?></td>
-                                    <td>
+                                    <th scope="row" class="col-one"><?= $no++; ?>.</th>
+                                    <td class="col-one"><?= $u['kd_sd'] ?></td>
+                                    <td class="col-one"><?= $u['kd_ppk'] ?></td>
+                                    <td class="col-one"><?= $u['no_drpp'] ?></td>
+                                    <td class="col-one"><?= $u['bln_realisasi'] ?></td>
+                                    <td class="col-one"><?= $u['cara_bayar'] ?></td>
+                                    <td class="col-one"><?= $u['no_spj'] ?></td>
+                                    <td class="col-two"><?= $u['tgl_spj'] ?></td>
+                                    <td class="col-two"><?= $u['akun'] ?></td>
+                                    <td class="col-three"><?= $u['penerima'] ?></td>
+                                    <td class="col-three"><?= $u['kegiatan'] ?></td>
+                                    <td class="col-four"><?= $u['uraian'] ?></td>
+                                    <td class="col-five">
                                         Rp <?= number_format($u['jumlah'] ?? 0, 0, ',', '.') ?>
                                     </td>
-                                    <td>
+                                    <td class="col-six">
                                         <a href="<?= base_url('/' . $u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank">
                                             <i class="fas fa-download"></i>
                                         </a>
