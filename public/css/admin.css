@@ -1,7 +1,7 @@
 /* CSS DASHBOARD */
 
 body {
-    background-color: #e7eae5; opacity: 0.95;
+    background-color: #e7f3f8; opacity: 0.95;
     color: #375b6b;
     font-family: 'Montserrat', sans-serif;
     overflow: hidden;
@@ -67,11 +67,10 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    background: linear-gradient(to right, #d2d6d7, #b6ccce);
+    background: linear-gradient(to right, #d0d4d5, #d2e2eb);
     box-shadow: 2px 0 5px rgba(26, 26, 26, 0.1);
     z-index: 1000;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     padding-bottom: 1rem;
@@ -129,7 +128,7 @@ body {
 }
 
 .sub-link:hover {
-    background: rgba(236, 242, 243, 0.223);
+    background: rgba(215, 228, 230, 0.476);
     color: #28514f;
     transform: translateX(6px);
 }
@@ -338,13 +337,12 @@ body {
     padding: 0.5rem 1rem;
 }
 
-/* Container tabel */
+/* Container tabel arsip */
 .table-responsive {
     max-height: 80%;
     display: flex !important;
     flex-direction: column;
     flex: 1;
-    /* WAJIB agar flex + overflow bekerja */
     overflow-x: auto;
     border-radius: 12px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
@@ -381,7 +379,7 @@ body {
     /* padding:538 12px 14px !important; */
 }
 
-/* Scrollbar Tabel*/
+/* Scrollbar*/
 .table-scroll-container::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -398,14 +396,15 @@ body {
     background: #64748b;
 }
 
-.table-fixed {
+/* Set Tabel Arsip */
+.table-arsip {
     min-width: 150px;
     width: 100%;
     table-layout: auto;
+    overflow: auto;
 }
 
-/* Sticky Header */
-.table-fixed thead th {
+.table-arsip thead th {
     position: sticky;
     top: 0;
     z-index: 10;
@@ -418,47 +417,240 @@ body {
     white-space: nowrap;
 }
 
-/* Semua sel tabel */
-.table-fixed th,
-.table-fixed td {
+.table-arsip th,
+.table-arsip td {
     padding: 13px 8px;
     font-size: 0.92rem;
     vertical-align: middle;
     border-bottom: 1px solid #e2e8f0;
 }
 
-/* Lebar kolom */
-.col-one {
+/* Lebar Kolom Arsip */
+.col-a1 {
     min-width: 45px;
     text-align: center;
 }
 
-.col-two {
+.col-a2 {
     min-width: 100px;
     text-align: center;
 }
 
-.col-three {
+.col-a3 {
     min-width: 100px;
     text-align: left;
 }
 
-.col-four {
+.col-a4 {
     min-width: 310px;
     white-space: normal;
     word-wrap: break-word;
     text-align: left;
 }
 
-.col-five {
+.col-a5 {
     min-width: 120px;
     text-align: center;
 }
 
-.col-six {
+.col-a6 {
     min-width: 120px;
     white-space: nowrap;
     text-align: center;
+}
+
+/* Set Tabel Setup */
+.card{
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    background: white;
+    overflow: hidden;
+}
+
+.table-setup {
+    min-height: 40%;
+    width: 100%;
+    table-layout: auto;
+    overflow: auto;
+}
+
+.table-setup thead th {
+    position: sticky;
+    background: #375b6b !important;
+    color: white !important;
+    white-space: nowrap;
+}
+
+.table-setup thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.table-setup thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.table-setup th,
+.table-setup td {
+    padding: 10px 5px;
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+/* Lebar kolom Setup */
+.col-s1 {
+    text-align: center;
+    min-width: 15px;
+    white-space: nowrap;
+}
+
+.col-s2 {
+    text-align: center;
+    min-width: 45px;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.col-s3 {
+    text-align: left;
+    min-width: 65px;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;   
+    margin: 0;
+}
+
+.pagination-modern {
+    padding: 0.3rem 0.6rem;
+    background: #d0d4d5;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    /* margin: 5rem auto; */
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-modern .pagination {
+    gap: 6px;
+    align-items: end;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* padding: 0.1rem 0; */
+}
+
+/* Tombol Prev & Next — lebar, kotak memanjang */
+.pagination-modern .prev-btn,
+.pagination-modern .next-btn {
+    /* min-width: 100px !important; */
+    /* height: 44px; */
+    padding: 0.25rem 0.9rem;
+    border-radius: 5px !important;
+    background: white;
+    color: #565e65;
+    font-weight: 600;
+    font-size: 0.6rem;
+    border: 1px solid #dee2e6 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;  
+}
+
+.pagination-modern .prev-btn:hover,
+.pagination-modern .next-btn:hover {
+    background: #e2e5e8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.pagination-modern .page-item.disabled .prev-btn,
+.pagination-modern .page-item.disabled .next-btn {
+    opacity: 0.5;
+    background: #f3fbff;
+    cursor: not-allowed;
+}
+
+/* Tombol angka — kotak persegi panjang */
+.pagination-modern .num-btn {
+    border-radius: 5px !important;
+    padding: 1.5px 7px;
+    background: white;
+    color: #6c757d;
+    font-size: 0.69rem;
+    font-weight: 600;
+    /* border: 1px solid #dee2e6 !important; */
+    box-shadow: 0 2px 9px rgba(161, 156, 156, 0.08);
+    transition: all 0.3s ease;
+}
+
+.pagination-modern .page-item.active .num-btn {
+    background: #375b6b;
+    color: white;
+    border-color: #375b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 13px rgba(63, 70, 77, 0.4);
+}
+
+.pagination-modern .num-btn:hover:not(.active) {
+    transform: translateY(-2px);
+}
+
+/* Titik-titik */
+.pagination-modern .page-item.disabled span.page-link {
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    box-shadow: none;
+    cursor: default;
+}
+
+/* Dropdown + teks "Page X of Y" */
+.page-info-text {
+    color: #375b6b;
+    font-size: 0.66rem;
+    font-weight: 600;
+    margin: 0 5px;
+}
+
+.page-select {
+    height: 26px;
+    padding: 0 5px;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #212529;
+    font-weight: 600;
+    font-size: 0.7rem;
+    /* min-width: 60px; */
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.page-select:hover,
+.page-select:focus {
+    border-color: #375b6b;
+    box-shadow: 0 0 0 3px rgba(55, 91, 107, 0.15);
+    outline: none;
+}
+
+/* Animasi saat ganti halaman */
+.table-responsive tbody tr {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.table-responsive tbody tr:nth-child(-n+10) {
+    animation-delay: calc(0.05s * var(--i));
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 /* Scrollbar */

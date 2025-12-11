@@ -26,10 +26,10 @@
                     <small class="text-muted position-absolute end-0 top-50 translate-middle-y pe-3"
                         id="searchInfo">Tersedia: <?= count($uptup) ?> SPJ</small>
                 </div>
-                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+                <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#filterModal">
                     <i class="fas fa-filter"></i> Filter
                 </button>
-                <button type="button" class="btn btn-dark" id="openAddForm">
+                <button type="button" class="btn btn-dark btn-sm" id="openAddForm">
                     <i class="fas fa-plus"></i> Tambah Data SPJ
                 </button>
             </div>
@@ -101,12 +101,12 @@
                         <!-- Footer Modal -->
                         <div class="modal-footer border-0 pt-3">
                             <div class="d-flex justify-content-between w-100">
-                                <button type="button" class="btn btn-outline-danger" id="clearAllFilters">
+                                <button type="button" class="btn btn-outline-danger btn-sm" id="clearAllFilters">
                                     <i class="fa-regular fa-trash-can me-1"></i> Hapus filter
                                 </button>
                                 <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                                    <button type="button" class="btn btn-success" id="applyFilterKegiatan" data-bs-dismiss="modal">
+                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                                    <button type="button" class="btn btn-success btn-sm" id="applyFilterKegiatan" data-bs-dismiss="modal">
                                         Terapkan Filter
                                     </button>
                                 </div>
@@ -119,45 +119,45 @@
             <!-- TABEL DATA UP/TUP -->
             <div class="table-container-wrapper flex-fill d-flex flex-column">
                 <div class="table-responsive table-scroll-container flex-fill">
-                    <table class="table table-sm table-hover table-fixed mb-0" id="dataTable" width="100%" cellspacing="0">
+                    <table class="table table-sm table-hover table-arsip mb-0" id="dataTable" cellspacing="0">
                         <thead>
                             <tr>
-                                <th scope="col" class="col-one">No.</th>
-                                <th scope="col" class="col-one">SD</th>
-                                <th scope="col" class="col-one">PPK</th>
-                                <th scope="col" class="col-one">No. DRPP</th>
-                                <th scope="col" class="col-one">Bln Rea</th>
-                                <th scope="col" class="col-one">Cara Bayar</th>
-                                <th scope="col" class="col-one">No. Bukti</th>
-                                <th scope="col" class="col-two">Tanggal</th>
-                                <th scope="col" class="col-two">Akun</th>
-                                <th scope="col" class="col-three">Penerima</th>
-                                <th scope="col" class="col-three">Kegiatan</th>
-                                <th scope="col" class="col-four">Uraian</th>
-                                <th scope="col" class="col-five">Jumlah</th>
-                                <th scope="col" class="col-six">Action</th>
+                                <th scope="col" class="col-a1">No.</th>
+                                <th scope="col" class="col-a1">SD</th>
+                                <th scope="col" class="col-a1">PPK</th>
+                                <th scope="col" class="col-a1">Nomor DRPP</th>
+                                <th scope="col" class="col-a1">Bln Rea</th>
+                                <th scope="col" class="col-a1">Cara Bayar</th>
+                                <th scope="col" class="col-a1">No. Bukti</th>
+                                <th scope="col" class="col-a2">Tanggal</th>
+                                <th scope="col" class="col-a2">Akun</th>
+                                <th scope="col" class="col-a3">Penerima</th>
+                                <th scope="col" class="col-a3">Kegiatan</th>
+                                <th scope="col" class="col-a4">Uraian</th>
+                                <th scope="col" class="col-a5">Jumlah</th>
+                                <th scope="col" class="col-a6">Action</th>
                             </tr>
                         </thead>
                         <tbody id="tableBody">
                             <?php $no = 1; ?>
                             <?php foreach ($uptup as $u): ?>
                                 <tr>
-                                    <th scope="row" class="col-one"><?= $no++; ?>.</th>
-                                    <td class="col-one"><?= $u['kd_sd'] ?></td>
-                                    <td class="col-one"><?= $u['kd_ppk'] ?></td>
-                                    <td class="col-one"><?= $u['no_drpp'] ?></td>
-                                    <td class="col-one"><?= $u['bln_realisasi'] ?></td>
-                                    <td class="col-one"><?= $u['cara_bayar'] ?></td>
-                                    <td class="col-one"><?= $u['no_spj'] ?></td>
-                                    <td class="col-two"><?= $u['tgl_spj'] ?></td>
-                                    <td class="col-two"><?= $u['akun'] ?></td>
-                                    <td class="col-three"><?= $u['penerima'] ?></td>
-                                    <td class="col-three"><?= $u['kegiatan'] ?></td>
-                                    <td class="col-four"><?= $u['uraian'] ?></td>
-                                    <td class="col-five">
+                                    <th scope="row" class="col-a1"><?= $no++; ?>.</th>
+                                    <td class="col-a1"><?= $u['kd_sd'] ?></td>
+                                    <td class="col-a1"><?= $u['kd_ppk'] ?></td>
+                                    <td class="col-a1"><?= $u['no_drpp'] ?></td>
+                                    <td class="col-a1"><?= $u['bln_realisasi'] ?></td>
+                                    <td class="col-a1"><?= $u['cara_bayar'] ?></td>
+                                    <td class="col-a1"><?= $u['no_spj'] ?></td>
+                                    <td class="col-a2"><?= $u['tgl_spj'] ?></td>
+                                    <td class="col-a2"><?= $u['akun'] ?></td>
+                                    <td class="col-a3"><?= $u['penerima'] ?></td>
+                                    <td class="col-a3"><?= $u['kegiatan'] ?></td>
+                                    <td class="col-a4"><?= $u['uraian'] ?></td>
+                                    <td class="col-a5">
                                         Rp <?= number_format($u['jumlah'] ?? 0, 0, ',', '.') ?>
                                     </td>
-                                    <td class="col-six">
+                                    <td class="col-a6">
                                         <a href="<?= base_url('/' . $u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank">
                                             <i class="fas fa-download"></i>
                                         </a>

@@ -52,12 +52,12 @@
                 </li>
                 <!-- Sub-menu Setup -->
                 <li class="nav-item">
-                    <a href="#" class="sub-link <?= url_is('admin/ordner') ? 'active' : '' ?> px-4">
+                    <a href="<?= base_url('admin/ordner'); ?>" class="sub-link <?= url_is('admin/ordner') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-folder-closed me-1"></i></i></i> <span>Ordner</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="sub-link <?= url_is('admin/drpp') ? 'active' : '' ?> px-4">
+                    <a href="<?= base_url('admin/drpp'); ?>" class="sub-link <?= url_is('admin/drpp') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-money-check me-1"></i></i></i> <span>DRPP</span>
                     </a>
                 </li>
@@ -67,7 +67,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="sub-link <?= url_is('admin/kegiatan') ? 'active' : '' ?> px-4">
+                    <a href="<?= base_url('admin/kegiatan'); ?>" class="sub-link <?= url_is('admin/kegiatan') ? 'active' : '' ?> px-4">
                         <i class="fa-solid fa-seedling me-1"></i> <span>Kegiatan</span>
                     </a>
                 </li>

@@ -23,9 +23,17 @@ class Ls extends BaseController
         // $up_tup = $this->upTupModel->findAll();
         // dd($up_tup);
 
+        $perPage = 10; // Maks 10 data per halaman
+
+        $ls = $this->upTupModel->paginate($perPage, 'ls');
+        $pager = $this->upTupModel->pager;
+
         $data = [
             'title' => 'LS Bendahara | SipArsip',
             'uptup' => $up_tup,
+
+            'ls' => $ls,
+            'pager' => $pager,
 
             // Untuk dropdown di form tambah
             'sumberDaya' => $this->db->table('sd')

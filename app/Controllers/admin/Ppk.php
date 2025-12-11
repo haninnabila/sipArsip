@@ -19,11 +19,16 @@ class Ppk extends BaseController
     // Halaman PPK
     public function index()
     {
-        $ppk = $this->ppkModel->getAllData();
+        $perPage = 10; // Maks 10 data per halaman
+
+        $ppk = $this->ppkModel->paginate($perPage, 'ppk');
+        $pager = $this->ppkModel->pager;
+        // $ppk = $this->ppkModel->getAllData();
 
         $data = [
             'title' => 'PPK | SipArsip',
             'ppk' => $ppk,
+            'pager' => $pager,
         ];
 
         return view('admin/ppk', $data);

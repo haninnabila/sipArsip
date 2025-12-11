@@ -19,6 +19,12 @@ $routes->get('/admin/ls', 'admin\Ls::index');
 
 $routes->get('/admin/kkp', 'admin\Kkp::index');
 
-$routes->get('/admin/users', 'admin\Users::index');
+$routes->get('/admin/users', 'admin\Dashboard::users');
+
+$routes->get('/admin/ordner', 'admin\Ordner::index');
+
+$routes->get('/admin/drpp', 'admin\Drpp::index');
 
 $routes->get('/admin/ppk', 'admin\Ppk::index');
+
+$routes->get('/admin/kegiatan', 'admin\Kegiatan::index');
