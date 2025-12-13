@@ -11,6 +11,9 @@ class DrppModel extends Model
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
+    protected $allowedFields = ['no_drpp', 'jml_lampiran'];
+    protected $useSoftDeletes = true;
+    protected $deletedField = 'deleted_at';
 
     public function getAllData()
     {

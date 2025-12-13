@@ -11,6 +11,9 @@ class PpkModel extends Model
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
+    protected $allowedFields = ['kd_ppk', 'keterangan'];
+    protected $useSoftDeletes = true;
+    protected $deletedField = 'deleted_at';
 
     public function getAllData()
     {

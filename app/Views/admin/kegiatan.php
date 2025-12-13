@@ -5,14 +5,14 @@
 <div class="main-content d-flex flex-column flex-grow-1 h-100">
     <div class="up container-fluid">
         <h1 class="heading">Kegiatan</h1>
-        <div class="d-flex justify-content-between align-items-center flex-wrap my-1">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
             <p class="sub-heading">Kelola Data Kegiatan</p>
             <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#kegiatanModal" onclick="setTambahMode()">
                 <i class="fas fa-plus"></i> Tambah Data Kegiatan
             </button>
         </div>
 
-        <!-- NOTIFIKASI SUCCESS -->
+        <!-- NOTIFIKASI SUKSES -->
         <?php if (session()->has('success')): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="fas fa-check-circle me-2"></i><?= session('success') ?>
@@ -66,15 +66,14 @@
                                         data-bs-toggle="modal" 
                                         data-bs-target="#kegiatanModal" 
                                         onclick="setEditMode(<?= $k['id'] ?>, '<?= addslashes($k['kegiatan']) ?>')"
-                                        title="Edit">
-                                    Edit
+                                        title="Edit">Edit
                                 </button>
-                                <a href="<?= base_url('admin/kegiatan/delete/' . $k['id']); ?>" 
-                                   class="btn btn-danger btn-sm" 
-                                   title="Hapus" 
-                                   onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                    Hapus
-                                </a>
+                                <button type="button" class="btn btn-danger btn-sm" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#deleteConfirmModal"
+                                    onclick="setDeleteLink('<?= base_url('admin/kegiatan/delete/' . $k['id']) ?>')"
+                                    title="Hapus">Hapus
+                                </button>
                             </td>
                         </tr>
                     <?php endforeach ?>
@@ -88,7 +87,7 @@
     </div>
 </div>
 
-<!-- MODAL UNIVERSAL (TAMBAH & EDIT) -->
+<!-- MODAL TAMBAH & EDIT -->
 <div class="modal fade" id="kegiatanModal" tabindex="-1" aria-labelledby="kegiatanModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 shadow-lg border-0">
@@ -117,12 +116,40 @@
                     </div>
                 </div>
                 <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal</button>
                     <button type="submit" class="btn btn-success btn-sm">
                         <i class="fas fa-save me-2"></i>Simpan
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ALERT HAPUS -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg border-0 overflow-hidden">
+            <div class="modal-header text-white" style="background: linear-gradient(135deg, #9d281bff, #b42819ff);">
+                <h5 class="modal-title fw-bold">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Konfirmasi Hapus
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-4 text-center">
+                <i class="fas fa-trash-alt fa-3x text-danger mb-3"></i>
+                <p class="mb-0 fw-medium">Yakin ingin menghapus data kegiatan ini?</p>
+                <small class="text-muted d-block mt-1">Tindakan ini tidak dapat dibatalkan.</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+                <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Batal
+                </button>
+                <a href="#" id="confirmDeleteBtn" class="btn btn-danger btn-sm px-4">
+                    <i class="fas fa-trash me-1"></i> Hapus
+                </a>
+            </div>
         </div>
     </div>
 </div>
@@ -142,6 +169,10 @@ function setEditMode(id, namaKegiatan) {
     document.getElementById('formKegiatan').action = '<?= base_url('admin/kegiatan/update/') ?>' + id;
     document.getElementById('kegiatanId').value = id;
     document.getElementById('kegiatan').value = namaKegiatan;
+}
+
+function setDeleteLink(url) {
+    document.getElementById('confirmDeleteBtn').href = url;
 }
 </script>
 
