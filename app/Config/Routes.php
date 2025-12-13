@@ -28,3 +28,4 @@ $routes->get('/admin/drpp', 'admin\Drpp::index');
 $routes->get('/admin/ppk', 'admin\Ppk::index');
 
 $routes->get('/admin/kegiatan', 'admin\Kegiatan::index');
+$routes->post('admin/kegiatan/store', 'admin\Kegiatan::store');

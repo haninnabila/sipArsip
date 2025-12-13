@@ -5,15 +5,11 @@
 <div class="main-content d-flex flex-column flex-grow-1 h-100">
     <div class="up container-fluid">
         <h1 class="heading">DRPP</h1>
-        <p class="sub-heading">Kelola Data DRPP</p>
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
+            <p class="sub-heading">Kelola Data DRPP (UP/TUP)</p>
             <button type="button" class="btn btn-dark btn-sm">
                 <i class="fas fa-plus"></i> Tambah Data DRPP
             </button>
-            <!-- PAGINATION -->
-            <div class="pagination-modern">
-                <?= $pager->links('drpp', 'modern_pagination') ?>
-            </div>
         </div>
 
         <!-- TABEL DATA KEGIATAN -->
@@ -50,6 +46,10 @@
                     <?php endforeach ?>
                 </tbody>
             </table>
+            <!-- PAGINATION -->
+            <div class="pagination-modern">
+                <?= $pager->links('drpp', 'modern_pagination') ?>
+            </div>
         </div>
     </div>
 </div>

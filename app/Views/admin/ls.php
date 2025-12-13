@@ -30,10 +30,6 @@
             <button type="button" class="btn btn-dark btn-sm" id="openAddForm">
                 <i class="fas fa-plus"></i> Tambah Data SPJ
             </button>
-            <!-- PAGINATION -->
-            <div class="pagination-modern">
-                <?= $pager->links('ls', 'modern_pagination') ?>
-            </div>
         </div>
 
         <!-- FILTER MODAL -->
@@ -119,7 +115,7 @@
         </div>
 
         <!-- TABEL DATA UP/TUP -->
-        <div class="table-container-wrapper flex-fill d-flex flex-column">
+        <div class="card w-100 p-0">
             <div class="table-responsive table-scroll-container flex-fill">
                 <table class="table table-sm table-hover table-arsip mb-0" id="dataTable" cellspacing="0">
                     <thead>
@@ -140,7 +136,11 @@
                         </tr>
                     </thead>
                     <tbody id="tableBody">
-                        <?php $no = 1; ?>
+                        <?php
+                        $perPage = 5;
+                        $page = $pager->getCurrentPage('ls');
+                        $no = ($page - 1) * $perPage + 1;
+                        ?>
                         <?php foreach ($uptup as $u): ?>
                             <tr>
                                 <th scope="row" class="col-a1"><?= $no++; ?>.</th>
@@ -182,6 +182,10 @@
                         </td>
                     </tr>
                 </table>
+            </div>
+            <!-- PAGINATION -->
+            <div class="pagination-modern">
+                <?= $pager->links('ls', 'modern_pagination') ?>
             </div>
         </div>
     </div>

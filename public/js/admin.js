@@ -1,4 +1,3 @@
-// JS FORM TAMBAH – TETAP SAMA
 const openBtn = document.getElementById('openAddForm');
 const overlay = document.getElementById('addFormOverlay');
 const closeBtns = document.querySelectorAll('#closeForm, #closeFormBottom');

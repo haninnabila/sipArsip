@@ -11,6 +11,7 @@ class KegiatanModel extends Model
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
+    protected $allowedFields = ['kegiatan'];
 
     public function getAllData()
     {

@@ -23,7 +23,7 @@ class Ls extends BaseController
         // $up_tup = $this->upTupModel->findAll();
         // dd($up_tup);
 
-        $perPage = 10; // Maks 10 data per halaman
+        $perPage = 5; // Maks 5 data per halaman
 
         $ls = $this->upTupModel->paginate($perPage, 'ls');
         $pager = $this->upTupModel->pager;
