@@ -29,3 +29,6 @@ $routes->get('/admin/ppk', 'admin\Ppk::index');
 
 $routes->get('/admin/kegiatan', 'admin\Kegiatan::index');
 $routes->post('admin/kegiatan/store', 'admin\Kegiatan::store');
+$routes->get('admin/kegiatan/getEdit/(:num)', 'admin\Kegiatan::getEdit/$1');
+$routes->post('admin/kegiatan/update/(:num)', 'admin\Kegiatan::update/$1');
+$routes->get('admin/kegiatan/delete/(:num)', 'admin\Kegiatan::delete/$1');

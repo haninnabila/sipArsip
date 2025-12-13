@@ -12,6 +12,8 @@ class KegiatanModel extends Model
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
     protected $allowedFields = ['kegiatan'];
+    protected $useSoftDeletes = true;
+    protected $deletedField = 'deleted_at';
 
     public function getAllData()
     {
