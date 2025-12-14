@@ -83,7 +83,7 @@ class Ordner extends BaseController
                 'rules'  => 'required|numeric',
                 'errors' => [
                     'required' => 'Nomor DRPP harus dipilih',
-                    'numeric' => 'ID DRPP tidak valid'
+                    'numeric' => 'Nomor DRPP tidak valid'
                 ]
             ],
 
@@ -91,7 +91,7 @@ class Ordner extends BaseController
                 'rules' => 'required|numeric|is_unique[ordner.id_up]',
                 'errors' => [
                     'required' => 'Nomor SPJ harus dipilih',
-                    'numeric' => 'ID SPJ tidak valid',
+                    'numeric' => 'Nomor SPJ tidak valid',
                     'is_unique' => 'Nomor SPJ sudah digunakan'
                 ]
             ]

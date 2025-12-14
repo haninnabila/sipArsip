@@ -7,19 +7,28 @@ use CodeIgniter\Router\RouteCollection;
  */
 $routes->setAutoRoute(true);
 
+// LANDING PAGE
 $routes->get('/home', 'auth\LandingPage::index');
 $routes->get('/auth/login', 'auth\LandingPage::login');
 
+// DAHSBOARD
 $routes->get('/', 'admin\Dashboard::index');
+
+// USERS
+$routes->get('/admin/users', 'admin\Dashboard::users');
+
+// UP/TUP
 $routes->get('/admin/up_tup', 'admin\UpTup::index');
 $routes->post('admin/up_tup/store', 'admin\UpTup::store');
+$routes->get('admin/up_tup/getEdit/(:num)', 'admin\UpTup::getEdit/$1');
+$routes->post('admin/up_tup/update/(:num)', 'admin\UpTup::update/$1');
+$routes->get('admin/up_tup/delete/(:num)', 'admin\UpTup::delete/$1');
 
-
+// LS BENDAHARA
 $routes->get('/admin/ls', 'admin\Ls::index');
 
+// KKP
 $routes->get('/admin/kkp', 'admin\Kkp::index');
-
-$routes->get('/admin/users', 'admin\Dashboard::users');
 
 // ORDNER
 $routes->get('/admin/ordner', 'admin\Ordner::index');

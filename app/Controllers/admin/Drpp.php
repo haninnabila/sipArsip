@@ -95,7 +95,7 @@ class Drpp extends BaseController
                 'rules'  => 'required|is_unique[drpp.no_drpp,id,' . $id . ']|min_length[2]|max_length[50]',
                 'errors' => [
                     'required' => 'Nomor drpp harus diisi',
-                    'is_unique' => 'Nomor drpp sudah terdaftar. Gunakan Nomor lain.',
+                    'is_unique' => 'Nomor drpp sudah terdaftar. Gunakan nomor lain.',
                     'min_length' => 'Nomor drpp minimal 2 karakter',
                     'max_length' => 'Nomor drpp maksimal 50 karakter'
                 ]
