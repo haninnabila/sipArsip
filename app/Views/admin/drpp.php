@@ -120,14 +120,13 @@
                     <div class="mb-3">
                         <!-- Field Jumlah Lampiran -->
                         <label for="jml_lampiran" class="form-label fw-bold text-dark m-1">
-                            Jumlah Lampiran <span class="text-danger">*</span>
+                            Jumlah Lampiran
                         </label>
                         <input type="text" 
                             class="form-control form-control-md" 
                             id="jml_lampiran" 
                             name="jml_lampiran" 
-                            placeholder="Masukkan Jumlah Lampiran" 
-                            required>
+                            placeholder="Masukkan Jumlah Lampiran">
                         <!-- <small class="text-muted m-1">Contoh: RHL, TU, dll</small> -->
                     </div>
                 </div>

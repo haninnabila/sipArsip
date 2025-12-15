@@ -1,26 +1,3 @@
-const openBtn = document.getElementById('openAddForm');
-const overlay = document.getElementById('addFormOverlay');
-const closeBtns = document.querySelectorAll('#closeForm, #closeFormBottom');
-
-openBtn?.addEventListener('click', () => {
-    overlay.classList.add('show');
-    document.body.style.overflow = 'hidden';
-});
-
-closeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        overlay.classList.remove('show');
-        document.body.style.overflow = 'auto';
-    });
-});
-
-overlay?.addEventListener('click', (e) => {
-    if (e.target === overlay) {
-        overlay.classList.remove('show');
-        document.body.style.overflow = 'auto';
-    }
-});
-
 // FORMAT RUPIAH
 function formatRupiah(angka, prefix = "Rp ") {
     let number_string = angka.replace(/[^,\d]/g, "").toString(),
@@ -38,21 +15,26 @@ function formatRupiah(angka, prefix = "Rp ") {
 }
 
 document.getElementById('inputRupiah')?.addEventListener('keyup', function () {
-    this.value = formatRupiah(this.value);
+    this.value = formatRupiah(this.value, 'Rp ');
 });
 
-document.getElementById('formTambah')?.addEventListener('submit', function () {
+document.getElementById('formUpTup')?.addEventListener('submit', function (e) {
     const input = document.getElementById('inputRupiah');
-    if (input) input.value = input.value.replace(/\D/g, '');
+    if (input) {
+        input.value = input.value.replace(/\D/g, '');
+    }
 });
 
-// FILTER STATE
+// FILTERING
 let filterCriteria = {
     tahun: '',
     sd: new Set(),
     ppk: new Set(),
     kegiatan: ''
 };
+
+let isFiltering = false;
+let totalAllData = 0; // Store total semua data
 
 // Badge tombol Filter
 function updateFilterButton() {
@@ -116,42 +98,92 @@ document.getElementById('clearAllFilters')?.addEventListener('click', () => {
 // TERAPKAN FILTER
 document.getElementById('applyFilterKegiatan')?.addEventListener('click', renderTable);
 
-// RENDER TABEL + FILTERING
 function renderTable() {
     const query = document.getElementById('tableSearch')?.value.toLowerCase().trim() || '';
+    
+    const adaFilter = filterCriteria.tahun || filterCriteria.sd.size > 0 || 
+                      filterCriteria.ppk.size > 0 || filterCriteria.kegiatan || query !== '';
+    isFiltering = adaFilter;
+
+    const paginationEl = document.querySelector('.pagination-modern');
+    if (paginationEl) {
+        paginationEl.style.display = isFiltering ? 'none' : 'block';
+    }
+    
     let visible = 0;
+    let rowsToShow = [];
 
-    document.querySelectorAll('#tableBody tr:not(#noDataRow)').forEach(row => {
-        const cells = row.cells;
-        const sd = cells[1].textContent.trim();
-        const ppk = cells[2].textContent.trim();
-        const tglSpj = cells[7].textContent.trim();
-        const tahun = tglSpj ? new Date(tglSpj).getFullYear() : '';
-        const kegiatan = cells[10].textContent.trim();
-        const text = row.textContent.toLowerCase();
-
-        const matchSearch = text.includes(query);
-        const matchTahun = !filterCriteria.tahun || tahun == filterCriteria.tahun;
-        const matchSD = filterCriteria.sd.size === 0 || [...filterCriteria.sd].includes(sd);
-        const matchPPK = filterCriteria.ppk.size === 0 || [...filterCriteria.ppk].includes(ppk);
-        const matchKegiatan = !filterCriteria.kegiatan || kegiatan === filterCriteria.kegiatan;
-
-        if (matchSearch && matchTahun && matchSD && matchPPK && matchKegiatan) {
-            row.style.display = '';
-            visible++;
-        } else {
+    if (isFiltering) {
+        // Hide pagination rows
+        document.querySelectorAll('.pagination-row').forEach(row => {
             row.style.display = 'none';
-        }
-    });
+        });
 
-    const adaFilter = filterCriteria.tahun || filterCriteria.sd.size > 0 || filterCriteria.ppk.size > 0 || filterCriteria.kegiatan;
-    const noData = visible === 0 && (query !== '' || adaFilter);
+        // Filter all-data-row
+        document.querySelectorAll('.all-data-row').forEach(row => {
+            const cells = row.cells;
+            const sd = cells[1].textContent.trim();
+            const ppk = cells[2].textContent.trim();
+            const tglSpj = cells[7].textContent.trim();
+            const tahun = tglSpj ? new Date(tglSpj).getFullYear() : '';
+            const kegiatan = cells[10].textContent.trim();
+            const text = row.textContent.toLowerCase();
 
+            const matchSearch = text.includes(query);
+            const matchTahun = !filterCriteria.tahun || tahun == filterCriteria.tahun;
+            const matchSD = filterCriteria.sd.size === 0 || [...filterCriteria.sd].includes(sd);
+            const matchPPK = filterCriteria.ppk.size === 0 || [...filterCriteria.ppk].includes(ppk);
+            const matchKegiatan = !filterCriteria.kegiatan || kegiatan === filterCriteria.kegiatan;
+
+            if (matchSearch && matchTahun && matchSD && matchPPK && matchKegiatan) {
+                row.style.display = '';
+                visible++;
+                rowsToShow.push(row);
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        rowsToShow.forEach((row, index) => {
+            row.cells[0].textContent = (index + 1) + '.';
+        });
+        
+    } else {
+        document.querySelectorAll('.pagination-row').forEach(row => {
+            row.style.display = '';
+        });
+        
+        document.querySelectorAll('.all-data-row').forEach(row => {
+            row.style.display = 'none';
+        });
+    }
+
+    const noData = visible === 0 && isFiltering;
+    
     document.getElementById('noDataRow').classList.toggle('d-none', !noData);
-    document.getElementById('searchInfo').textContent = noData ? 'Tidak ditemukan' : `Total: ${visible} SPJ`;
+    
+    // Update search info dengan total yang benar
+    const searchInfo = document.getElementById('searchInfo');
+    if (searchInfo) {
+        if (noData) {
+            searchInfo.textContent = 'Tidak ditemukan';
+        } else if (isFiltering) {
+            searchInfo.textContent = `Hasil: ${visible} SPJ`;
+        } else {
+            searchInfo.textContent = `Total: ${totalAllData} SPJ`;
+        }
+    }
 }
 
+// TABLE SEARCH
 document.getElementById('tableSearch')?.addEventListener('keyup', renderTable);
 
-updateFilterButton();
-renderTable();
+// INITIALIZE - Store total semua data
+function initTable() {
+    totalAllData = document.querySelectorAll('.all-data-row').length;
+    
+    updateFilterButton();
+    renderTable();
+}
+
+initTable();

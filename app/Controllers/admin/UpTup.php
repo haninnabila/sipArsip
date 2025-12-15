@@ -34,7 +34,15 @@ class UpTup extends BaseController
     {
         $perPage = 5;
 
-        // Ambil data dengan join
+        // Ambil SEMUA data untuk filtering/search di client-side
+        $allData = $this->upTupModel->select('up_tup.*, sd.kd_sd, ppk.kd_ppk, drpp.no_drpp, kegiatan.kegiatan')
+            ->join('sd', 'sd.id = up_tup.id_sd', 'left')
+            ->join('ppk', 'ppk.id = up_tup.id_ppk', 'left')
+            ->join('drpp', 'drpp.id = up_tup.id_drpp', 'left')
+            ->join('kegiatan', 'kegiatan.id = up_tup.id_kegiatan', 'left')
+            ->findAll();
+
+        // Ambil data untuk pagination
         $up_tup = $this->upTupModel->select('up_tup.*, sd.kd_sd, ppk.kd_ppk, drpp.no_drpp, kegiatan.kegiatan')
             ->join('sd', 'sd.id = up_tup.id_sd', 'left')
             ->join('ppk', 'ppk.id = up_tup.id_ppk', 'left')
@@ -43,6 +51,9 @@ class UpTup extends BaseController
             ->paginate($perPage, 'up_tup');
 
         $pager = $this->upTupModel->pager;
+
+        // Hitung total keseluruhan data
+        $totalData = count($allData);
 
         // Ambil data untuk dropdown
         $sumberDanas = $this->sdModel->findAll();
@@ -61,6 +72,8 @@ class UpTup extends BaseController
         $data = [
             'title' => 'UP/TUP | SipArsip',
             'uptup' => $up_tup,
+            'allData' => $allData, // Semua data untuk filtering
+            'totalData' => $totalData, // Total keseluruhan
             'pager' => $pager,
             'sumberDanas' => $sumberDanas,
             'ppks' => $ppks,
@@ -171,11 +184,11 @@ class UpTup extends BaseController
                 ]
             ],
             'file_path' => [
-                'rules' => 'uploaded[file_path]|max_size[file_path,102400]|ext_in[file_path,pdf]',
+                'rules' => 'permit_empty|max_size[file_path,102400]|ext_in[file_path,pdf]|mime_in[file_path,application/pdf]',
                 'errors' => [
-                    'uploaded' => 'File PDF harus diupload',
                     'max_size' => 'Ukuran file maksimal 100 MB',
-                    'ext_in' => 'File harus berformat PDF'
+                    'ext_in' => 'File harus berformat PDF',
+                    'mime_in'  => 'File harus benar-benar PDF'
                 ]
             ],
         ];
@@ -190,36 +203,34 @@ class UpTup extends BaseController
             return redirect()->back()->withInput()->with('error', 'Data DRPP tidak ditemukan.');
         }
 
-        // Proses upload file
-        $file = $this->request->getFile('file_path');
+        $noSpj  = $this->request->getPost('no_spj');
         $tglSpj = $this->request->getPost('tgl_spj');
-        $tahun = date('Y', strtotime($tglSpj));
-        $noSpj = $this->request->getPost('no_spj');
-        $noDrpp = $drpp['no_drpp'];
+        $file = $this->request->getFile('file_path');
+        $filePath = null; // default kalau tidak upload
+        
+        if ($file && $file->isValid() && !$file->hasMoved()) {
 
-        // Ambil 5 digit pertama dari no_drpp
-        $drppPrefix = substr($noDrpp, 0, 5);
+            $tglSpj = $this->request->getPost('tgl_spj');
+            $tahun  = date('Y', strtotime($tglSpj));
+            $noSpj  = $this->request->getPost('no_spj');
+            $noDrpp = $drpp['no_drpp'];
 
-        // Format nama file: 2025_UpTup_001.pdf
-        $fileName = "{$tahun}_UpTup_{$noSpj}.pdf";
+            $drppPrefix = substr($noDrpp, 0, 5);
+            $fileName = "{$tahun}_UpTup_{$noSpj}.pdf";
+            $uploadPath = WRITEPATH . "../public/uploads/spj/{$tahun}/DRPP-{$drppPrefix}";
 
-        // Path folder: uploads/spj/2025/DRPP-00001/
-        $uploadPath = WRITEPATH . "../public/uploads/spj/{$tahun}/DRPP-{$drppPrefix}";
+            if (!is_dir($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
 
-        // Buat folder otomatis jika belum ada
-        if (!is_dir($uploadPath)) {
-            mkdir($uploadPath, 0755, true);
+            if (!$file->move($uploadPath, $fileName)) {
+                return redirect()->back()->withInput()->with('error', 'Gagal mengupload file.');
+            }
+
+            $filePath = "uploads/spj/{$tahun}/DRPP-{$drppPrefix}/{$fileName}";
         }
 
-        // Pindahkan file
-        if (!$file->move($uploadPath, $fileName)) {
-            return redirect()->back()->withInput()->with('error', 'Gagal mengupload file.');
-        }
-
-        // Path file yang akan disimpan ke database (relative path)
-        $filePath = "uploads/spj/{$tahun}/DRPP-{$drppPrefix}/{$fileName}";
-
-        // Hapus format Rupiah dari jumlah (jika ada)
+        // Hapus format Rupiah dari jumlah
         $jumlah = $this->request->getPost('jumlah');
         $jumlah = preg_replace('/[^0-9]/', '', $jumlah);
 
@@ -361,10 +372,11 @@ class UpTup extends BaseController
                 ]
             ],
             'file_path'  => [
-                'rules'  => 'max_size[file_path,102400]|ext_in[file_path,pdf]',
+                'rules'  => 'permit_empty|max_size[file_path,102400]|ext_in[file_path,pdf]|mime_in[file_path,application/pdf]',
                 'errors' => [
                     'max_size' => 'Ukuran file maksimal 100 MB',
-                    'ext_in' => 'File harus berformat PDF'
+                    'ext_in' => 'File harus berformat PDF',
+                    'mime_in'  => 'File harus benar-benar PDF'
                 ]
             ]
         ];

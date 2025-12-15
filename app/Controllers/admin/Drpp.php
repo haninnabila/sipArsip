@@ -49,10 +49,8 @@ class Drpp extends BaseController
             ],
 
             'jml_lampiran' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'max_length[200]',
                 'errors' => [
-                    'required' => 'Jumlah Lampiran harus diisi',
-                    'min_length' => 'Jumlah Lampiran minimal 1 karakter',
                     'max_length' => 'Jumlah Lampiran maksimal 200 karakter'
                 ]
             ]
@@ -102,10 +100,8 @@ class Drpp extends BaseController
             ],
 
             'jml_lampiran' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'max_length[200]',
                 'errors' => [
-                    'required' => 'Jumlah Lampiran drpp harus diisi',
-                    'min_length' => 'Jumlah Lampiran drpp minimal 3 karakter',
                     'max_length' => 'Jumlah Lampiran drpp maksimal 200 karakter'
                 ]
             ]

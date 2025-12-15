@@ -23,7 +23,7 @@
                     placeholder="Cari SPJ" autocomplete="off">
                 <i class="fas fa-search position-absolute ms-3 top-50 translate-middle-y text-muted"></i>
                 <small class="text-muted position-absolute end-0 top-50 translate-middle-y pe-3"
-                    id="searchInfo">Tersedia: <?= count($uptup) ?> SPJ</small>
+                    id="searchInfo">Total: <?= $totalData ?> SPJ</small>
             </div>
             <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#filterModal">
                 <i class="fas fa-filter"></i> Filter
@@ -171,9 +171,53 @@
                         $page = $pager->getCurrentPage('up_tup');
                         $no = ($page - 1) * $perPage + 1;
                         ?>
+
+                        <!-- DATA PAGINATION (Visible by default) -->
                         <?php foreach ($uptup as $u): ?>
-                            <tr>
+                            <tr class="pagination-row">
                                 <th scope="row" class="col-a1"><?= $no++; ?>.</th>
+                                <td class="col-a1"><?= $u['kd_sd'] ?></td>
+                                <td class="col-a1"><?= $u['kd_ppk'] ?></td>
+                                <td class="col-a1"><?= $u['no_drpp'] ?></td>
+                                <td class="col-a1"><?= $u['bln_realisasi'] ?></td>
+                                <td class="col-a1"><?= $u['cara_bayar'] ?></td>
+                                <td class="col-a1"><?= $u['no_spj'] ?></td>
+                                <td class="col-a2"><?= $u['tgl_spj'] ?></td>
+                                <td class="col-a2"><?= $u['akun'] ?></td>
+                                <td class="col-a3"><?= $u['penerima'] ?></td>
+                                <td class="col-a3"><?= $u['kegiatan'] ?></td>
+                                <td class="col-a4"><?= $u['uraian'] ?></td>
+                                <td class="col-a5">
+                                    Rp <?= number_format($u['jumlah'] ?? 0, 0, ',', '.') ?>
+                                </td>
+                                <td class="col-a6">
+                                    <?php if (!empty($u['file_path'])): ?>
+                                        <a href="<?= base_url($u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    <?php else: ?>
+                                        <button class="btn btn-secondary btn-sm" disabled title="File tidak tersedia">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                    <button type="button" class="btn btn-warning btn-sm" 
+                                        data-bs-toggle="modal" data-bs-target="#upTupModal" 
+                                        onclick="setEditMode(<?= $u['id'] ?>)" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm" 
+                                        data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
+                                        onclick="setDeleteLink('<?= base_url('admin/up_tup/delete/' . $u['id']) ?>')" title="Hapus">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        <?php endforeach ?>
+
+                        <!-- SEMUA DATA (Hidden untuk filtering) -->
+                        <?php $allNo = 1; foreach ($allData as $u): ?>
+                            <tr class="all-data-row" style="display: none;" data-all-row="true">
+                                <th scope="row" class="col-a1"><?= $allNo++; ?>.</th>
                                 <td class="col-a1"><?= $u['kd_sd'] ?></td>
                                 <td class="col-a1"><?= $u['kd_ppk'] ?></td>
                                 <td class="col-a1"><?= $u['no_drpp'] ?></td>
@@ -432,11 +476,11 @@
 </div>
 
 <script>
-    // SET MODE TAMBAH
+    // SET MODE TAMBAH UP/TUP
     function setTambahMode() {
         document.getElementById('modalTitle').textContent = 'Tambah Data UP/TUP';
         document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-        document.getElementById('formUpTup').action = '<?= base_url('admin/up_tup/store') ?>';
+        document.getElementById('formUpTup').action = '/admin/up_tup/store';
         document.getElementById('upTupId').value = '';
         
         // Reset form
@@ -455,16 +499,16 @@
         document.getElementById('file_path').value = '';
         
         // File required untuk tambah
-        document.getElementById('fileRequired').style.display = 'inline';
-        document.getElementById('file_path').required = true;
+        document.getElementById('fileRequired').style.display = 'none';
+        document.getElementById('file_path').required = false;
         document.getElementById('currentFile').style.display = 'none';
     }
 
-    // SET MODE EDIT
+    // SET MODE EDIT UP/TUP
     function setEditMode(id) {
         document.getElementById('modalTitle').textContent = 'Edit Data UP/TUP';
         document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-        document.getElementById('formUpTup').action = '<?= base_url('admin/up_tup/update/') ?>' + id;
+        document.getElementById('formUpTup').action = '/admin/up_tup/update/' + id;
         document.getElementById('upTupId').value = id;
         
         // File optional untuk edit
@@ -472,7 +516,7 @@
         document.getElementById('file_path').required = false;
         
         // Fetch data
-        fetch(`<?= base_url('admin/up_tup/getEdit/') ?>${id}`)
+        fetch(`/admin/up_tup/getEdit/${id}`)
             .then(response => response.json())
             .then(data => {
                 if (data.error) {
@@ -514,148 +558,6 @@
     function setDeleteLink(url) {
         document.getElementById('confirmDeleteBtn').href = url;
     }
-
-    // FORMAT RUPIAH
-    function formatRupiah(angka, prefix = "Rp ") {
-        let number_string = angka.replace(/[^,\d]/g, "").toString(),
-            split = number_string.split(","),
-            sisa = split[0].length % 3,
-            rupiah = split[0].substr(0, sisa),
-            ribuan = split[0].substr(sisa).match(/\d{3}/gi);
-
-        if (ribuan) {
-            let separator = sisa ? "." : "";
-            rupiah += separator + ribuan.join(".");
-        }
-        rupiah = split[1] !== undefined ? rupiah + "," + split[1] : rupiah;
-        return prefix + rupiah;
-    }
-
-    // Rupiah input handler
-    document.getElementById('inputRupiah')?.addEventListener('keyup', function () {
-        this.value = formatRupiah(this.value, 'Rp ');
-    });
-
-    // Form submit handler - remove Rupiah format
-    document.getElementById('formUpTup')?.addEventListener('submit', function (e) {
-        const input = document.getElementById('inputRupiah');
-        if (input) {
-            // Remove all non-numeric characters
-            input.value = input.value.replace(/\D/g, '');
-        }
-    });
-
-    // FILTER STATE
-    let filterCriteria = {
-        tahun: '',
-        sd: new Set(),
-        ppk: new Set(),
-        kegiatan: ''
-    };
-
-    // Badge tombol Filter
-    function updateFilterButton() {
-        const total = (filterCriteria.tahun ? 1 : 0) + filterCriteria.sd.size + filterCriteria.ppk.size + (filterCriteria.kegiatan ? 1 : 0);
-        const btn = document.querySelector('[data-bs-target="#filterModal"]');
-        if (total === 0) {
-            btn.innerHTML = `<i class="fas fa-filter"></i> Filter`;
-        } else {
-            btn.innerHTML = `<i class="fas fa-filter"></i> Filter <span class="badge bg-light text-dark ms-2">${total}</span>`;
-        }
-    }
-
-    // TAHUN
-    document.getElementById('filterTahun')?.addEventListener('change', function () {
-        filterCriteria.tahun = this.value;
-        updateFilterButton();
-    });
-
-    // SD & PPK
-    document.querySelectorAll('.sd-btn, .ppk-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const val = btn.dataset.value;
-            const isSD = btn.classList.contains('sd-btn');
-            const set = isSD ? filterCriteria.sd : filterCriteria.ppk;
-
-            if (set.has(val)) {
-                set.delete(val);
-                btn.classList.remove('active');
-                btn.innerHTML = `<i class="fa-solid fa-plus me-1"></i> ${val}`;
-            } else {
-                set.add(val);
-                btn.classList.add('active');
-                btn.innerHTML = `<i class="fa-solid fa-check me-1"></i> ${val}`;
-            }
-            updateFilterButton();
-        });
-    });
-
-    // KEGIATAN
-    document.getElementById('filterKegiatan')?.addEventListener('change', function () {
-        filterCriteria.kegiatan = this.value;
-        updateFilterButton();
-    });
-
-    // HAPUS FILTER
-    document.getElementById('clearAllFilters')?.addEventListener('click', () => {
-        filterCriteria = { tahun: '', sd: new Set(), ppk: new Set(), kegiatan: '' };
-
-        document.getElementById('filterTahun').value = '';
-        document.getElementById('filterKegiatan').value = '';
-        document.querySelectorAll('.pill-btn-modern').forEach(b => {
-            b.classList.remove('active');
-            const val = b.dataset.value;
-            b.innerHTML = `<i class="fa-solid fa-plus me-1"></i> ${val}`;
-        });
-
-        updateFilterButton();
-        renderTable();
-    });
-
-    // TERAPKAN FILTER
-    document.getElementById('applyFilterKegiatan')?.addEventListener('click', renderTable);
-
-    // RENDER TABEL + FILTERING
-    function renderTable() {
-        const query = document.getElementById('tableSearch')?.value.toLowerCase().trim() || '';
-        let visible = 0;
-
-        document.querySelectorAll('#tableBody tr:not(#noDataRow)').forEach(row => {
-            const cells = row.cells;
-            const sd = cells[1].textContent.trim();
-            const ppk = cells[2].textContent.trim();
-            const tglSpj = cells[7].textContent.trim();
-            const tahun = tglSpj ? new Date(tglSpj).getFullYear() : '';
-            const kegiatan = cells[10].textContent.trim();
-            const text = row.textContent.toLowerCase();
-
-            const matchSearch = text.includes(query);
-            const matchTahun = !filterCriteria.tahun || tahun == filterCriteria.tahun;
-            const matchSD = filterCriteria.sd.size === 0 || [...filterCriteria.sd].includes(sd);
-            const matchPPK = filterCriteria.ppk.size === 0 || [...filterCriteria.ppk].includes(ppk);
-            const matchKegiatan = !filterCriteria.kegiatan || kegiatan === filterCriteria.kegiatan;
-
-            if (matchSearch && matchTahun && matchSD && matchPPK && matchKegiatan) {
-                row.style.display = '';
-                visible++;
-            } else {
-                row.style.display = 'none';
-            }
-        });
-
-        const adaFilter = filterCriteria.tahun || filterCriteria.sd.size > 0 || filterCriteria.ppk.size > 0 || filterCriteria.kegiatan;
-        const noData = visible === 0 && (query !== '' || adaFilter);
-
-        document.getElementById('noDataRow').classList.toggle('d-none', !noData);
-        document.getElementById('searchInfo').textContent = noData ? 'Tidak ditemukan' : `Total: ${visible} SPJ`;
-    }
-
-    // TABLE SEARCH
-    document.getElementById('tableSearch')?.addEventListener('keyup', renderTable);
-
-    // Initialize
-    updateFilterButton();
-    renderTable();
 </script>
 
 <?= $this->endSection(); ?>
