@@ -11,9 +11,9 @@ class UpTupModel extends Model
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
-    protected $allowedFields = ['id_sd', 'id_ppk', 'id_drpp', 'bln_realisasi', 'cara_bayar', 'no_spj', 'tgl_spj', 'akun', 'penerima', 'id_kegiatan', 'uraian', 'jumlah', 'file_path'];
     protected $useSoftDeletes = true;
     protected $deletedField = 'deleted_at';
+    protected $allowedFields = ['id_sd', 'id_ppk', 'id_drpp', 'bln_realisasi', 'cara_bayar', 'no_spj', 'tgl_spj', 'akun', 'penerima', 'id_kegiatan', 'uraian', 'jumlah', 'file_path'];
 
     public function getAllData()
     {

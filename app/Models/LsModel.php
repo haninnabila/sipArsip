@@ -6,19 +6,21 @@ use CodeIgniter\Model;
 
 class LsModel extends Model
 {
-    protected $table = 'up_tup';
+    protected $table = 'ls';
     protected $primaryKey = 'id';
     protected $useTimestamps = true;
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
+    protected $useSoftDeletes = true;
+    protected $deletedField = 'deleted_at';
+    protected $allowedFields = ['id_sd', 'id_ppk', 'bln_realisasi', 'cara_bayar', 'no_spj', 'tgl_spj', 'akun', 'penerima', 'id_kegiatan', 'uraian', 'jumlah', 'file_path'];
 
     public function getAllData()
     {
-        return $this->select('up_tup.*, sd.kd_sd, ppk.kd_ppk, drpp.no_drpp, kegiatan.kegiatan')
-            ->join('sd', 'sd.id = up_tup.id_sd', 'left')
-            ->join('ppk', 'ppk.id = up_tup.id_ppk', 'left')
-            ->join('drpp', 'drpp.id = up_tup.id_drpp', 'left')
-            ->join('kegiatan', 'kegiatan.id = up_tup.id_kegiatan', 'left')
+        return $this->select('ls.*, sd.kd_sd, ppk.kd_ppk, kegiatan.kegiatan')
+            ->join('sd', 'sd.id = ls.id_sd', 'left')
+            ->join('ppk', 'ppk.id = ls.id_ppk', 'left')
+            ->join('kegiatan', 'kegiatan.id = ls.id_kegiatan', 'left')
             ->findAll();
     }
 }

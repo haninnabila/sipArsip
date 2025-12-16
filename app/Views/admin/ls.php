@@ -4,6 +4,41 @@
 <!-- MAIN CONTENT -->
 <div class="main-content d-flex flex-column flex-grow-1 h-100">
     <div class="up container-fluid ">
+        <!-- NOTIFIKASI CONTAINER -->
+        <div id="notificationContainer" class="position-fixed end-0 top-0 p-3" style="z-index: 9999; pointer-events: none; max-width: 400px;">
+            <!-- NOTIFIKASI SUKSES -->
+            <?php if (session()->has('success')): ?>
+                <div class="alert alert-success alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Berhasil!</strong> <?= session('success') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- NOTIFIKASI ERROR -->
+            <?php if (session()->has('error')): ?>
+                <div class="alert alert-danger alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Gagal!</strong> <?= session('error') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- NOTIFIKASI VALIDASI ERROR -->
+            <?php if (session()->has('errors')): ?>
+                <div class="alert alert-danger alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Perhatian!</strong> Terdapat kesalahan:
+                    <ul class="mb-0 mt-2">
+                        <?php foreach (session('errors') as $error): ?>
+                            <li><?= esc($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <h1 class="heading">LS Bendahara</h1>
         <p class="sub-heading">Kelola Data Arsip LS Bendahara</p>
         <div class="d-flex align-items-center mb-2 flex-wrap">
@@ -12,22 +47,23 @@
             </div>
             <div>
                 <div class="fw-bold fs-4">2025</div>
+                <div class="small"><strong>PPK : </strong> [RHL] </div>
                 <div class="small"><strong>No. SPJ : </strong>[1 - 53]</div>
-                <div class="small">Total<strong> 26 </strong> arsip tersedia</div>
+                <div class="small">Total<strong> <?= $totalData ?> </strong> arsip tersedia</div>
             </div>
         </div>
-        <div class="d-flex flex-wrap gap-3 mb-3">
+        <div class="d-flex flex-wrap gap-3 mb-4">
             <div class="position-relative flex-grow-1" style="max-width: 280px;">
                 <input type="text" id="tableSearch" class="form-control form-control-lg ps-5"
                     placeholder="Cari SPJ" autocomplete="off">
                 <i class="fas fa-search position-absolute ms-3 top-50 translate-middle-y text-muted"></i>
                 <small class="text-muted position-absolute end-0 top-50 translate-middle-y pe-3"
-                    id="searchInfo">Tersedia: <?= count($uptup) ?> SPJ</small>
+                    id="searchInfo">Total: <?= $totalData ?> SPJ</small>
             </div>
             <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#filterModal">
                 <i class="fas fa-filter"></i> Filter
             </button>
-            <button type="button" class="btn btn-dark btn-sm" id="openAddForm">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#upTupModal" onclick="setTambahMode()">
                 <i class="fas fa-plus"></i> Tambah Data SPJ
             </button>
         </div>
@@ -44,20 +80,9 @@
                     <div class="modal-body py-4">
                         <!-- TAHUN -->
                         <div class="mb-4">
-                            <label class="form-label fw-bold text-dark">Tahun:</label>
-                            <select class="form-select form-select-lg shadow-sm" id="filterTahun" style="height: 56px;">
-                                <option value="">-- Pilih Tahun --</option>
-                                <?php
-                                $currentYear = date('Y');
-                                $startYear = 2024;
-                                $availableYears = array_column($tahuns, 'tahun');
-                                $allYears = range($startYear, $currentYear);
-                                rsort($allYears);
-                                foreach ($allYears as $year):
-                                ?>
-                                    <option value="<?= $year ?>"><?= $year ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <label class="form-label fw-bold text-dark">Tanggal SPJ:</label>
+                            <input type="date" class="form-control form-control-lg shadow-sm" id="filterTanggal" style="height: 56px;">
+                            <small class="text-muted ms-2">Pilih tanggal untuk memfilter berdasarkan tahun</small>
                         </div>
 
                         <!-- SUMBER DANA -->
@@ -114,7 +139,7 @@
             </div>
         </div>
 
-        <!-- TABEL DATA UP/TUP -->
+        <!-- TABEL DATA LS Bendahara -->
         <div class="card w-100 p-0">
             <div class="table-responsive table-scroll-container flex-fill">
                 <table class="table table-sm table-hover table-arsip mb-0" id="dataTable" cellspacing="0">
@@ -129,7 +154,7 @@
                             <th scope="col" class="col-a2">Tanggal</th>
                             <th scope="col" class="col-a2">Akun</th>
                             <th scope="col" class="col-a3">Penerima</th>
-                            <th scope="col" class="col-a3">Kegiatan</th>
+                            <th scope="col" class="col-a6">Kegiatan</th>
                             <th scope="col" class="col-a4">Uraian</th>
                             <th scope="col" class="col-a5">Jumlah</th>
                             <th scope="col" class="col-a6">Action</th>
@@ -141,32 +166,89 @@
                         $page = $pager->getCurrentPage('ls');
                         $no = ($page - 1) * $perPage + 1;
                         ?>
-                        <?php foreach ($uptup as $u): ?>
-                            <tr>
+
+                        <!-- DATA PAGINATION (Visible by default) -->
+                        <?php foreach ($ls as $l): ?>
+                            <tr class="pagination-row">
                                 <th scope="row" class="col-a1"><?= $no++; ?>.</th>
-                                <td class="col-a1"><?= $u['kd_sd'] ?></td>
-                                <td class="col-a1"><?= $u['kd_ppk'] ?></td>
-                                <td class="col-a1"><?= $u['bln_realisasi'] ?></td>
-                                <td class="col-a1"><?= $u['cara_bayar'] ?></td>
-                                <td class="col-a1"><?= $u['no_spj'] ?></td>
-                                <td class="col-a2"><?= $u['tgl_spj'] ?></td>
-                                <td class="col-a2"><?= $u['akun'] ?></td>
-                                <td class="col-a3"><?= $u['penerima'] ?></td>
-                                <td class="col-a3"><?= $u['kegiatan'] ?></td>
-                                <td class="col-a4"><?= $u['uraian'] ?></td>
+                                <td class="col-a1"><?= $l['kd_sd'] ?></td>
+                                <td class="col-a1"><?= $l['kd_ppk'] ?></td>
+                                <td class="col-a1"><?= $l['bln_realisasi'] ?></td>
+                                <td class="col-a1"><?= $l['cara_bayar'] ?></td>
+                                <td class="col-a1"><?= $l['no_spj'] ?></td>
+                                <td class="col-a2"><?= $l['tgl_spj'] ?></td>
+                                <td class="col-a2"><?= $l['akun'] ?></td>
+                                <td class="col-a3"><?= $l['penerima'] ?></td>
+                                <td class="col-a6"><?= $l['kegiatan'] ?></td>
+                                <td class="col-a4"><?= $l['uraian'] ?></td>
                                 <td class="col-a5">
-                                    Rp <?= number_format($u['jumlah'] ?? 0, 0, ',', '.') ?>
+                                    Rp <?= number_format($l['jumlah'] ?? 0, 0, ',', '.') ?>
                                 </td>
                                 <td class="col-a6">
-                                    <a href="<?= base_url('/' . $u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank">
-                                        <i class="fas fa-download"></i>
-                                    </a>
-                                    <a href="<?= base_url('admin/ls/edit/' . $u['id']); ?>" class="btn btn-warning btn-sm" title="Edit">
+                                    <?php if (!empty($l['file_path'])): ?>
+                                        <a href="<?= base_url('admin/ls/download/' . $l['id']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    <?php else: ?>
+                                        <button class="btn btn-secondary btn-sm" disabled title="File tidak tersedia">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                    <button type="button" class="btn btn-warning btn-sm" 
+                                        data-bs-toggle="modal" data-bs-target="#upTupModal" 
+                                        onclick="setEditMode(<?= $l['id'] ?>)" title="Edit">
                                         <i class="fas fa-edit"></i>
-                                    </a>
-                                    <a href="<?= base_url('admin/ls/delete/' . $u['id']); ?>" class="btn btn-danger btn-sm" title="Hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm" 
+                                        data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
+                                        onclick="setDeleteLink('<?= base_url('admin/ls/delete/' . $l['id']) ?>')" title="Hapus">
                                         <i class="fas fa-trash"></i>
-                                    </a>
+                                    </button>
+                                </td>
+                            </tr>
+                        <?php endforeach ?>
+
+                        <!-- SEMUA DATA (Hidden untuk filtering) -->
+                        <?php $allNo = 1; foreach ($allData as $l): ?>
+                            <tr class="all-data-row" style="display: none;" data-all-row="true">
+                                <th scope="row" class="col-a1"><?= $allNo++; ?>.</th>
+                                <td class="col-a1"><?= $l['kd_sd'] ?></td>
+                                <td class="col-a1"><?= $l['kd_ppk'] ?></td>
+                                <td class="col-a1"><?= $l['bln_realisasi'] ?></td>
+                                <td class="col-a1"><?= $l['cara_bayar'] ?></td>
+                                <td class="col-a1"><?= $l['no_spj'] ?></td>
+                                <td class="col-a2"><?= $l['tgl_spj'] ?></td>
+                                <td class="col-a2"><?= $l['akun'] ?></td>
+                                <td class="col-a3"><?= $l['penerima'] ?></td>
+                                <td class="col-a6"><?= $l['kegiatan'] ?></td>
+                                <td class="col-a4"><?= $l['uraian'] ?></td>
+                                <td class="col-a5">
+                                    Rp <?= number_format($l['jumlah'] ?? 0, 0, ',', '.') ?>
+                                </td>
+                                <td class="col-a6">
+                                    <?php if (!empty($l['file_path'])): ?>
+                                        <a href="<?= base_url('admin/ls/download/' . $l['id']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    <?php else: ?>
+                                        <button class="btn btn-secondary btn-sm" disabled title="File tidak tersedia">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                    <button type="button" class="btn btn-warning btn-sm" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#upTupModal" 
+                                        onclick="setEditMode(<?= $l['id'] ?>)"
+                                        title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-danger btn-sm" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteConfirmModal"
+                                        onclick="setDeleteLink('<?= base_url('admin/ls/delete/' . $l['id']) ?>')"
+                                        title="Hapus">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
                                 </td>
                             </tr>
                         <?php endforeach ?>
@@ -191,114 +273,269 @@
     </div>
 </div>
 
-<!-- NOTIFIKASI SUKSES -->
-<?php if (session()->has('success')): ?>
-    <div class="alert alert-success alert-dismissible fade show">
-        <i class="fas fa-check-circle"></i> <?= session('success') ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-<?php endif; ?>
-
-<!-- NOTIFIKASI ERROR VALIDASI -->
-<?php if (session()->has('errors')): ?>
-    <div class="alert alert-danger alert-dismissible fade show">
-        <i class="fas fa-exclamation-triangle"></i>
-        <ul class="mb-0">
-            <?php foreach (session('errors') as $error): ?>
-                <li><?= esc($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-<?php endif; ?>
-<!-- FORM TAMBAH DATA SPJ -->
-<div class="form-overlay" id="addFormOverlay">
-    <div class="form-card">
-        <div class="form-header">
-            <h3><i class="fas fa-plus-circle me-2"></i>Tambah Data LS Bendahara</h3>
-            <button type="button" class="close-form" id="closeForm">&times;</button>
-        </div>
-        <div class="form-body">
-            <form action="<?= base_url('admin/up_tup/store') ?>" method="POST" enctype="multipart/form-data">
+<!-- MODAL TAMBAH & EDIT -->
+<div class="modal fade" id="upTupModal" tabindex="-1" aria-labelledby="upTupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content rounded-4 shadow-lg border-0">
+            <div class="modal-header" style="background: linear-gradient(90deg, #28514f 0%, #52695eff 100%); color: white;">
+                <h5 class="modal-title fw-bold" id="upTupModalLabel">
+                    <i class="fas fa-plus-circle me-2" id="modalIcon"></i>
+                    <span id="modalTitle">Tambah Data LS Bendahara</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formUpTup" action="<?= base_url('admin/ls/store') ?>" method="POST" enctype="multipart/form-data">
                 <?= csrf_field() ?>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="kd_sd">Sumber Daya</label>
-                        <select id="kd_sd" name="kd_sd">
-                            <option value="">--Pilih Kode PPK--</option>
-                            <?php foreach ($sumberDaya as $sd): ?>
-                                <option value="<?= $sd['kd_sd']; ?>"><?= $sd['kd_sd'] ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="kd_ppk">Kode PPK</label>
-                        <select id="kd_ppk" name="kd_ppk">
-                            <option value="">--Pilih Kode PPK--</option>
-                            <?php foreach ($ppk as $p): ?>
-                                <option value="<?= $p['kd_ppk'] ?>"><?= $p['kd_ppk'] ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="bln_rea">Bulan Realisasi</label>
-                        <input type="text" id="bln_rea" name="bln_rea">
-                    </div>
-                    <div class="form-group">
-                        <label for="cara_bayar">Cara Bayar</label>
-                        <input type="text" id="cara_bayar" name="cara_bayar">
-                    </div>
-                    <div class="form-group">
-                        <label for="no_spj">No. Bukti (SPJ)</label>
-                        <input type="text" id="no_spj" name="no_spj">
-                    </div>
-                    <div class="form-group">
-                        <label for="tgl_spj">Tanggal SPJ</label>
-                        <input type="date" id="tgl_spj" name="tgl_spj">
-                    </div>
-                    <div class="form-group">
-                        <label for="akun">Akun</label>
-                        <input type="text" id="akun" name="akun">
-                    </div>
-                    <div class="form-group">
-                        <label for="penerima">Penerima</label>
-                        <input type="text" id="penerima" name="penerima">
-                    </div>
-                    <div class="form-group">
-                        <label for="kegiatan">--Kegiatan--</label>
-                        <select id="kegiatan" name="kegiatan">
-                            <option value="">Pilih Kegiatan</option>
-                            <?php foreach ($kegiatans as $k): ?>
-                                <option value="<?= $k['kegiatan'] ?>"><?= $k['kegiatan'] ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="jumlah">Jumlah (Rp)</label>
-                        <input type="number" id="jumlah" name="jumlah" min="0" value="<?= old('jumlah') ?>"
-                            placeholder="Contoh: 1500000">
-                    </div>
-                    <div class="form-group">
-                        <label for="uraian">Uraian</label>
-                        <textarea id="uraian" name="uraian" rows="3"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label for="file-path">Upload File Scan SPJ (PDF)</label>
-                        <div class="file-upload">
-                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2"></i>
-                            <p class="text-muted">Klik untuk upload file PDF</p>
-                            <input type="file" id="file_path" name="file_path" style="opacity:0;position:absolute;inset:0;cursor:pointer;">
+                <input type="hidden" id="upTupId" name="id" value="">
+                <div class="modal-body py-4">
+                    <div class="row">
+                        <!-- Sumber Dana -->
+                        <div class="col-md-4 mb-3">
+                            <label for="id_sd" class="form-label fw-bold text-dark m-1">
+                                Sumber Dana <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-md" id="id_sd" name="id_sd" required>
+                                <option value="">-- Pilih Sumber Dana --</option>
+                                <?php foreach ($sumberDanas as $sd): ?>
+                                    <option value="<?= $sd['id'] ?>"><?= $sd['kd_sd'] ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Kode PPK -->
+                        <div class="col-md-4 mb-3">
+                            <label for="id_ppk" class="form-label fw-bold text-dark m-1">
+                                Kode PPK <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-md" id="id_ppk" name="id_ppk" required>
+                                <option value="">-- Pilih Kode PPK --</option>
+                                <?php foreach ($ppks as $ppk): ?>
+                                    <option value="<?= $ppk['id'] ?>"><?= $ppk['kd_ppk'] ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Kegiatan -->
+                        <div class="col-md-4 mb-3">
+                            <label for="id_kegiatan" class="form-label fw-bold text-dark m-1">
+                                Kegiatan <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-md" id="id_kegiatan" name="id_kegiatan" required>
+                                <option value="">-- Pilih Kegiatan --</option>
+                                <?php foreach ($kegiatans as $k): ?>
+                                    <option value="<?= $k['id'] ?>"><?= $k['kegiatan'] ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Bulan Realisasi -->
+                        <div class="col-md-4 mb-3">
+                            <label for="bln_realisasi" class="form-label fw-bold text-dark m-1">
+                                Bulan Realisasi <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="bln_realisasi" name="bln_realisasi" 
+                                placeholder="Contoh: Januari" required>
+                        </div>
+
+                        <!-- Cara Bayar -->
+                        <div class="col-md-4 mb-3">
+                            <label for="cara_bayar" class="form-label fw-bold text-dark m-1">
+                                Cara Bayar <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="cara_bayar" name="cara_bayar" 
+                                placeholder="Contoh: GU" required>
+                        </div>
+
+                        <!-- Nomor SPJ -->
+                        <div class="col-md-4 mb-3">
+                            <label for="no_spj" class="form-label fw-bold text-dark m-1">
+                                Nomor SPJ <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="no_spj" name="no_spj" 
+                                placeholder="Contoh: 1, 10, 100" required>
+                        </div>
+
+                        <!-- Tanggal SPJ -->
+                        <div class="col-md-4 mb-3">
+                            <label for="tgl_spj" class="form-label fw-bold text-dark m-1">
+                                Tanggal SPJ <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control form-control-md" id="tgl_spj" name="tgl_spj" required>
+                        </div>
+
+                        <!-- Akun -->
+                        <div class="col-md-4 mb-3">
+                            <label for="akun" class="form-label fw-bold text-dark m-1">
+                                Akun <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="akun" name="akun" 
+                                placeholder="Contoh: 522113" required>
+                        </div>
+
+                        <!-- Penerima -->
+                        <div class="col-md-4 mb-3">
+                            <label for="penerima" class="form-label fw-bold text-dark m-1">
+                                Penerima <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="penerima" name="penerima" 
+                                placeholder="Nama Penerima" required>
+                        </div>
+
+                        <!-- Uraian -->
+                        <div class="col-md-4 mb-3">
+                            <label for="uraian" class="form-label fw-bold text-dark m-1">
+                                Uraian <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control form-control-md" id="uraian" name="uraian" rows="3" 
+                                placeholder="Uraian kegiatan..." required></textarea>
+                        </div>
+
+                        <!-- Jumlah -->
+                        <div class="col-md-4 mb-3">
+                            <label for="inputRupiah" class="form-label fw-bold text-dark m-1">
+                                Jumlah <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-md" id="inputRupiah" name="jumlah" 
+                                placeholder="Rp 0" required>
+                            <small class="text-muted m-1">Format: Rp 100.000</small>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="col-md-4 mb-3">
+                            <label for="file_path" class="form-label fw-bold text-dark m-1">
+                                Upload File PDF <span class="text-danger" id="fileRequired">*</span>
+                            </label>
+                            <input type="file" class="form-control form-control-md" id="file_path" name="file_path" accept=".pdf">
+                            <small class="text-muted m-1">Maksimal 100 MB, format PDF</small>
+                            <div id="currentFile" class="mt-2" style="display: none;">
+                                <small class="text-info m-1">
+                                    <i class="fas fa-file-pdf"></i> File saat ini: <span id="currentFileName"></span>
+                                </small>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 text-end">
-                    <button type="button" class="btn btn-secondary me-2" id="closeFormBottom">Batal</button>
-                    <button type="submit" class="btn btn-submit">
-                        <i class="fas fa-save me-2"></i>Simpan Data SPJ
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>Batal
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save me-2"></i>Simpan
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+<!-- MODAL ALERT HAPUS -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg border-0 overflow-hidden">
+            <div class="modal-header text-white" style="background: linear-gradient(135deg, #9d281bff, #b42819ff);">
+                <h5 class="modal-title fw-bold">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Konfirmasi Hapus
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-4 text-center">
+                <i class="fas fa-trash-alt fa-3x text-danger mb-3"></i>
+                <p class="mb-0 fw-medium">Yakin ingin menghapus data LS Bendahara ini?</p>
+                <small class="text-muted d-block mt-1">Tindakan ini tidak dapat dibatalkan.</small>
+            </div>
+            <div class="modal-footer border-0 justify-content-center gap-3 pb-4">
+                <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Batal
+                </button>
+                <a href="#" id="confirmDeleteBtn" class="btn btn-danger btn-sm px-4">
+                    <i class="fas fa-trash me-1"></i> Hapus
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // SET MODE TAMBAH LS Bendahara
+    function setTambahMode() {
+        document.getElementById('modalTitle').textContent = 'Tambah Data LS Bendahara';
+        document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
+        document.getElementById('formUpTup').action = '/admin/ls/store';
+        document.getElementById('upTupId').value = '';
+        
+        // Reset form
+        document.getElementById('id_sd').value = '';
+        document.getElementById('id_ppk').value = '';
+        document.getElementById('id_kegiatan').value = '';
+        document.getElementById('bln_realisasi').value = '';
+        document.getElementById('cara_bayar').value = '';
+        document.getElementById('no_spj').value = '';
+        document.getElementById('tgl_spj').value = '';
+        document.getElementById('akun').value = '';
+        document.getElementById('penerima').value = '';
+        document.getElementById('uraian').value = '';
+        document.getElementById('inputRupiah').value = '';
+        document.getElementById('file_path').value = '';
+        
+        // File required untuk tambah
+        document.getElementById('fileRequired').style.display = 'none';
+        document.getElementById('file_path').required = false;
+        document.getElementById('currentFile').style.display = 'none';
+    }
+
+    // SET MODE EDIT LS Bendahara
+    function setEditMode(id) {
+        document.getElementById('modalTitle').textContent = 'Edit Data LS Bendahara';
+        document.getElementById('modalIcon').className = 'fas fa-edit me-2';
+        document.getElementById('formUpTup').action = '/admin/ls/update/' + id;
+        document.getElementById('upTupId').value = id;
+        
+        // File optional untuk edit
+        document.getElementById('fileRequired').style.display = 'none';
+        document.getElementById('file_path').required = false;
+        
+        // Fetch data
+        fetch(`/admin/ls/getEdit/${id}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('Data tidak ditemukan!');
+                    return;
+                }
+                
+                // Populate form
+                document.getElementById('id_sd').value = data.id_sd;
+                document.getElementById('id_ppk').value = data.id_ppk;
+                document.getElementById('id_kegiatan').value = data.id_kegiatan;
+                document.getElementById('bln_realisasi').value = data.bln_realisasi;
+                document.getElementById('cara_bayar').value = data.cara_bayar;
+                document.getElementById('no_spj').value = data.no_spj;
+                document.getElementById('tgl_spj').value = data.tgl_spj;
+                document.getElementById('akun').value = data.akun;
+                document.getElementById('penerima').value = data.penerima;
+                document.getElementById('uraian').value = data.uraian;
+                
+                // Format jumlah to Rupiah
+                const jumlah = parseInt(data.jumlah);
+                document.getElementById('inputRupiah').value = formatRupiah(jumlah.toString(), 'Rp ');
+                
+                // Show current file
+                if (data.file_path) {
+                    const fileName = data.file_path.split('/').pop();
+                    document.getElementById('currentFileName').textContent = fileName;
+                    document.getElementById('currentFile').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat mengambil data!');
+            });
+    }
+
+    // SET DELETE LINK
+    function setDeleteLink(url) {
+        document.getElementById('confirmDeleteBtn').href = url;
+    }
+</script>
+
 <?= $this->endSection(); ?>

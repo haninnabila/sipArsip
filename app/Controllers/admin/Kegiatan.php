@@ -39,11 +39,11 @@ class Kegiatan extends BaseController
         // Validasi data
         $rules = [
             'kegiatan' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'required|min_length[2]|max_length[250]',
                 'errors' => [
                     'required' => 'Nama kegiatan harus diisi',
-                    'min_length' => 'Nama kegiatan minimal 3 karakter',
-                    'max_length' => 'Nama kegiatan maksimal 200 karakter'
+                    'min_length' => 'Nama kegiatan minimal 2 karakter',
+                    'max_length' => 'Nama kegiatan maksimal 250 karakter'
                 ]
             ]
         ];
@@ -81,11 +81,11 @@ class Kegiatan extends BaseController
     {
         $rules = [
             'kegiatan' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'required|min_length[2]|max_length[250]',
                 'errors' => [
                     'required' => 'Nama kegiatan harus diisi',
-                    'min_length' => 'Nama kegiatan minimal 3 karakter',
-                    'max_length' => 'Nama kegiatan maksimal 200 karakter'
+                    'min_length' => 'Nama kegiatan minimal 2 karakter',
+                    'max_length' => 'Nama kegiatan maksimal 250 karakter'
                 ]
             ]
         ];

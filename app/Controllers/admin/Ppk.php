@@ -50,11 +50,11 @@ class Ppk extends BaseController
             ],
 
             'keterangan' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'required|min_length[2]|max_length[150]',
                 'errors' => [
                     'required' => 'Keterangan PPK harus diisi',
-                    'min_length' => 'Keterangan PPK minimal 3 karakter',
-                    'max_length' => 'Keterangan PPK maksimal 200 karakter'
+                    'min_length' => 'Keterangan PPK minimal 2 karakter',
+                    'max_length' => 'Keterangan PPK maksimal 150 karakter'
                 ]
             ]
         ];
@@ -104,11 +104,11 @@ class Ppk extends BaseController
             ],
 
             'keterangan' => [
-                'rules' => 'required|min_length[3]|max_length[200]',
+                'rules' => 'required|min_length[2]|max_length[150]',
                 'errors' => [
                     'required' => 'Keterangan PPK harus diisi',
-                    'min_length' => 'Keterangan PPK minimal 3 karakter',
-                    'max_length' => 'Keterangan PPK maksimal 200 karakter'
+                    'min_length' => 'Keterangan PPK minimal 2 karakter',
+                    'max_length' => 'Keterangan PPK maksimal 150 karakter'
                 ]
             ]
         ];

@@ -4,6 +4,41 @@
 <!-- MAIN CONTENT -->
 <div class="main-content d-flex flex-column flex-grow-1 h-100">
     <div class="up container-fluid ">
+        <!-- NOTIFIKASI CONTAINER -->
+        <div id="notificationContainer" class="position-fixed end-0 top-0 p-3" style="z-index: 9999; pointer-events: none; max-width: 400px;">
+            <!-- NOTIFIKASI SUKSES -->
+            <?php if (session()->has('success')): ?>
+                <div class="alert alert-success alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Berhasil!</strong> <?= session('success') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- NOTIFIKASI ERROR -->
+            <?php if (session()->has('error')): ?>
+                <div class="alert alert-danger alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Gagal!</strong> <?= session('error') ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- NOTIFIKASI VALIDASI ERROR -->
+            <?php if (session()->has('errors')): ?>
+                <div class="alert alert-danger alert-dismissible auto-dismiss shadow-lg border-0 rounded-4 mb-3" role="alert" style="pointer-events: all;">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Perhatian!</strong> Terdapat kesalahan:
+                    <ul class="mb-0 mt-2">
+                        <?php foreach (session('errors') as $error): ?>
+                            <li><?= esc($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+        </div>
+
         <h1 class="heading">UP/TUP</h1>
         <p class="sub-heading">Kelola Data Arsip UP/TUP</p>
         <div class="d-flex align-items-center mb-2 flex-wrap">
@@ -14,7 +49,7 @@
                 <div class="fw-bold fs-4">2025</div>
                 <div class="small"><strong>No. DRPP : </strong> [1 - 2] </div>
                 <div class="small"><strong>No. SPJ : </strong>[1 - 53]</div>
-                <div class="small">Total<strong> 26 </strong> arsip tersedia</div>
+                <div class="small">Total<strong> <?= $totalData ?> </strong> arsip tersedia</div>
             </div>
         </div>
         <div class="d-flex flex-wrap gap-3 mb-4">
@@ -33,35 +68,6 @@
             </button>
         </div>
 
-        <!-- NOTIFIKASI SUKSES -->
-        <?php if (session()->has('success')): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="fas fa-check-circle me-2"></i><?= session('success') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        <?php endif; ?>
-
-        <!-- NOTIFIKASI ERROR -->
-        <?php if (session()->has('error')): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="fas fa-exclamation-triangle me-2"></i><?= session('error') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        <?php endif; ?>
-
-        <!-- NOTIFIKASI VALIDASI ERROR -->
-        <?php if (session()->has('errors')): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <ul class="mb-0">
-                    <?php foreach (session('errors') as $error): ?>
-                        <li><?= esc($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        <?php endif; ?>
-
         <!-- FILTER MODAL -->
         <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -74,19 +80,9 @@
                     <div class="modal-body py-4">
                         <!-- TAHUN -->
                         <div class="mb-4">
-                            <label class="form-label fw-bold text-dark">Tahun:</label>
-                            <select class="form-select form-select-lg shadow-sm" id="filterTahun" style="height: 56px;">
-                                <option value="">-- Pilih Tahun --</option>
-                                <?php
-                                $currentYear = date('Y');
-                                $startYear = 2024;
-                                $allYears = range($startYear, $currentYear);
-                                rsort($allYears);
-                                foreach ($allYears as $year):
-                                ?>
-                                    <option value="<?= $year ?>"><?= $year ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <label class="form-label fw-bold text-dark">Tanggal SPJ:</label>
+                            <input type="date" class="form-control form-control-lg shadow-sm" id="filterTanggal" style="height: 56px;">
+                            <small class="text-muted ms-2">Pilih tanggal untuk memfilter berdasarkan tahun</small>
                         </div>
 
                         <!-- SUMBER DANA -->
@@ -192,7 +188,7 @@
                                 </td>
                                 <td class="col-a6">
                                     <?php if (!empty($u['file_path'])): ?>
-                                        <a href="<?= base_url($u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
+                                        <a href="<?= base_url('admin/up_tup/download/' . $u['id']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
                                             <i class="fas fa-download"></i>
                                         </a>
                                     <?php else: ?>
@@ -234,7 +230,7 @@
                                 </td>
                                 <td class="col-a6">
                                     <?php if (!empty($u['file_path'])): ?>
-                                        <a href="<?= base_url($u['file_path']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
+                                        <a href="<?= base_url('admin/up_tup/download/' . $u['id']) ?>" class="btn btn-info btn-sm" target="_blank" title="Download">
                                             <i class="fas fa-download"></i>
                                         </a>
                                     <?php else: ?>

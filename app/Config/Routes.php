@@ -23,12 +23,23 @@ $routes->post('admin/up_tup/store', 'admin\UpTup::store');
 $routes->get('admin/up_tup/getEdit/(:num)', 'admin\UpTup::getEdit/$1');
 $routes->post('admin/up_tup/update/(:num)', 'admin\UpTup::update/$1');
 $routes->get('admin/up_tup/delete/(:num)', 'admin\UpTup::delete/$1');
+$routes->get('admin/up_tup/download/(:num)', 'admin\UpTup::download/$1');
 
 // LS BENDAHARA
 $routes->get('/admin/ls', 'admin\Ls::index');
+$routes->post('admin/ls/store', 'admin\Ls::store');
+$routes->get('admin/ls/getEdit/(:num)', 'admin\Ls::getEdit/$1');
+$routes->post('admin/ls/update/(:num)', 'admin\Ls::update/$1');
+$routes->get('admin/ls/delete/(:num)', 'admin\Ls::delete/$1');
+$routes->get('admin/ls/download/(:num)', 'admin\Ls::download/$1');
 
 // KKP
 $routes->get('/admin/kkp', 'admin\Kkp::index');
+$routes->post('admin/kkp/store', 'admin\Kkp::store');
+$routes->get('admin/kkp/getEdit/(:num)', 'admin\Kkp::getEdit/$1');
+$routes->post('admin/kkp/update/(:num)', 'admin\Kkp::update/$1');
+$routes->get('admin/kkp/delete/(:num)', 'admin\Kkp::delete/$1');
+$routes->get('admin/kkp/download/(:num)', 'admin\Kkp::download/$1');
 
 // ORDNER
 $routes->get('/admin/ordner', 'admin\Ordner::index');

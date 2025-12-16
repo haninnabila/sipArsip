@@ -2,73 +2,67 @@
 
 namespace App\Controllers\admin;
 
-use App\Controllers\BaseController;
 use App\Models\LsModel;
-use Config\Database;
 
-class Ls extends BaseController
+class Ls extends BaseSpjController
 {
-    protected $upTupModel;
-    protected $db;
+    protected $viewName = 'ls';
+    protected $routeName = 'ls';
+    protected $entityName = 'LS Bendahara';
+    protected $tableName = 'ls';
+
     public function __construct()
     {
-        $this->upTupModel = new LsModel();
-        $this->db = Database::connect();
+        parent::__construct();
+        $this->mainModel = new LsModel();
     }
 
-    // Halaman UP/TUP
-    public function index()
+    protected function getSelectFields()
     {
-        $up_tup = $this->upTupModel->getAllData();
-        // $up_tup = $this->upTupModel->findAll();
-        // dd($up_tup);
+        return 'ls.*, sd.kd_sd, ppk.kd_ppk, kegiatan.kegiatan';
+    }
 
-        $perPage = 5; // Maks 5 data per halaman
+    protected function getAdditionalViewData()
+    {
+        return [];
+    }
 
-        $ls = $this->upTupModel->paginate($perPage, 'ls');
-        $pager = $this->upTupModel->pager;
+    protected function handleFileUpload($existingFile = null)
+    {
+        $file = $this->request->getFile('file_path');
+        
+        // Menyimpan file lama jika tidak ada file baru
+        if (!$file || !$file->isValid() || $file->hasMoved()) {
+            return $existingFile;
+        }
 
-        $data = [
-            'title' => 'LS Bendahara | SipArsip',
-            'uptup' => $up_tup,
+        // Hapus file lama jika ada file baru
+        if ($existingFile && file_exists(WRITEPATH . $existingFile)) {
+            unlink(WRITEPATH . $existingFile);
+        }
 
-            'ls' => $ls,
-            'pager' => $pager,
+        // Ambil data PPK
+        $ppk = $this->ppkModel->find($this->request->getPost('id_ppk'));
+        if (!$ppk) {
+            throw new \RuntimeException('Data PPK tidak ditemukan.');
+        }
 
-            // Untuk dropdown di form tambah
-            'sumberDaya' => $this->db->table('sd')
-                ->select('kd_sd')
-                ->orderBy('id')
-                ->get()->getResultArray(),
+        $tglSpj = $this->request->getPost('tgl_spj');
+        $tahun = date('Y', strtotime($tglSpj));
+        $noSpj = $this->request->getPost('no_spj');
+        $kd_ppk = $ppk['kd_ppk'];
 
-            'ppk' => $this->db->table('ppk')
-                ->select('kd_ppk')
-                ->orderBy('kd_ppk')
-                ->get()->getResultArray(),
+        $fileName = "{$tahun}_LS_{$noSpj}.pdf";
+        $uploadPath = WRITEPATH . "uploads/spj/{$tahun}/LS/{$kd_ppk}";
 
-            // Untuk filter
-            'tahuns' => $this->upTupModel->select('YEAR(tgl_spj) as tahun')
-                ->distinct()
-                ->orderBy('tahun', 'DESC')
-                ->findAll(),
+        if (!is_dir($uploadPath)) {
+            mkdir($uploadPath, 0755, true);
+        }
 
-            'sumberDanas' => $this->db->table('sd')
-                ->select('kd_sd')
-                ->orderBy('kd_sd')
-                ->get()->getResultArray(),
+        if (!$file->move($uploadPath, $fileName)) {
+            throw new \RuntimeException('Gagal mengupload file.');
+        }
 
-            'ppksFilter' => $this->db->table('ppk')
-                ->select('kd_ppk')
-                ->orderBy('kd_ppk')
-                ->get()->getResultArray(),
-
-            'kegiatans' => $this->db->table('kegiatan')
-                ->select('kegiatan')
-                ->distinct()
-                ->orderBy('kegiatan', 'ASC')
-                ->get()->getResultArray(),
-        ];
-
-        return view('admin/ls', $data);
+        return "uploads/spj/{$tahun}/LS/{$kd_ppk}/{$fileName}";
     }
 }

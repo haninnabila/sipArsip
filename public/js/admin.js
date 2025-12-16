@@ -1,3 +1,24 @@
+// NOTIFICATION
+document.querySelectorAll('.auto-dismiss').forEach(alert => {
+    const duration = alert.dataset.duration ? parseInt(alert.dataset.duration) : 4000;
+
+    setTimeout(() => {
+        alert.classList.add('fade-out');
+        alert.addEventListener('animationend', () => {
+            if (alert.parentNode) {
+                alert.parentNode.removeChild(alert);
+            }
+        });
+
+        setTimeout(() => {
+            if (alert.parentNode) {
+                alert.parentNode.removeChild(alert);
+            }
+        }, duration + 500);
+
+    }, duration);
+});
+
 // FORMAT RUPIAH
 function formatRupiah(angka, prefix = "Rp ") {
     let number_string = angka.replace(/[^,\d]/g, "").toString(),
@@ -47,9 +68,14 @@ function updateFilterButton() {
     }
 }
 
-// TAHUN
-document.getElementById('filterTahun')?.addEventListener('change', function () {
-    filterCriteria.tahun = this.value;
+// TANGGAL
+document.getElementById('filterTanggal')?.addEventListener('change', function () {
+    if (this.value) {
+        const selectedDate = new Date(this.value);
+        filterCriteria.tahun = selectedDate.getFullYear().toString();
+    } else {
+        filterCriteria.tahun = '';
+    }
     updateFilterButton();
 });
 
@@ -83,7 +109,10 @@ document.getElementById('filterKegiatan')?.addEventListener('change', function (
 document.getElementById('clearAllFilters')?.addEventListener('click', () => {
     filterCriteria = { tahun: '', sd: new Set(), ppk: new Set(), kegiatan: '' };
 
-    document.getElementById('filterTahun').value = '';
+    // Reset input date picker
+    const filterTanggal = document.getElementById('filterTanggal');
+    if (filterTanggal) filterTanggal.value = '';
+
     document.getElementById('filterKegiatan').value = '';
     document.querySelectorAll('.pill-btn-modern').forEach(b => {
         b.classList.remove('active');
@@ -119,18 +148,17 @@ function renderTable() {
             row.style.display = 'none';
         });
 
-        // Filter all-data-row
         document.querySelectorAll('.all-data-row').forEach(row => {
             const cells = row.cells;
             const sd = cells[1].textContent.trim();
             const ppk = cells[2].textContent.trim();
             const tglSpj = cells[7].textContent.trim();
-            const tahun = tglSpj ? new Date(tglSpj).getFullYear() : '';
+            const tahun = tglSpj ? new Date(tglSpj).getFullYear().toString() : ''; // pastikan string
             const kegiatan = cells[10].textContent.trim();
             const text = row.textContent.toLowerCase();
 
             const matchSearch = text.includes(query);
-            const matchTahun = !filterCriteria.tahun || tahun == filterCriteria.tahun;
+            const matchTahun = !filterCriteria.tahun || tahun === filterCriteria.tahun;
             const matchSD = filterCriteria.sd.size === 0 || [...filterCriteria.sd].includes(sd);
             const matchPPK = filterCriteria.ppk.size === 0 || [...filterCriteria.ppk].includes(ppk);
             const matchKegiatan = !filterCriteria.kegiatan || kegiatan === filterCriteria.kegiatan;
@@ -162,7 +190,7 @@ function renderTable() {
     
     document.getElementById('noDataRow').classList.toggle('d-none', !noData);
     
-    // Update search info dengan total yang benar
+    // Update search info
     const searchInfo = document.getElementById('searchInfo');
     if (searchInfo) {
         if (noData) {
