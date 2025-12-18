@@ -55,12 +55,26 @@ $routes->get('admin/drpp/getEdit/(:num)', 'admin\Drpp::getEdit/$1');
 $routes->post('admin/drpp/update/(:num)', 'admin\Drpp::update/$1');
 $routes->get('admin/drpp/delete/(:num)', 'admin\Drpp::delete/$1');
 
+// SD
+$routes->get('/admin/sd', 'admin\Sd::index');
+$routes->post('admin/sd/store', 'admin\Sd::store');
+$routes->get('admin/sd/getEdit/(:num)', 'admin\Sd::getEdit/$1');
+$routes->post('admin/sd/update/(:num)', 'admin\Sd::update/$1');
+$routes->get('admin/sd/delete/(:num)', 'admin\Sd::delete/$1');
+
 // PPK
 $routes->get('/admin/ppk', 'admin\Ppk::index');
 $routes->post('admin/ppk/store', 'admin\Ppk::store');
 $routes->get('admin/ppk/getEdit/(:num)', 'admin\Ppk::getEdit/$1');
 $routes->post('admin/ppk/update/(:num)', 'admin\Ppk::update/$1');
 $routes->get('admin/ppk/delete/(:num)', 'admin\Ppk::delete/$1');
+
+// Pegawai
+$routes->get('/admin/pegawai', 'admin\Pegawai::index');
+$routes->post('admin/pegawai/store', 'admin\Pegawai::store');
+$routes->get('admin/pegawai/getEdit/(:num)', 'admin\Pegawai::getEdit/$1');
+$routes->post('admin/pegawai/update/(:num)', 'admin\Pegawai::update/$1');
+$routes->get('admin/pegawai/delete/(:num)', 'admin\Pegawai::delete/$1');
 
 // KEGIATAN
 $routes->get('/admin/kegiatan', 'admin\Kegiatan::index');

@@ -53,22 +53,32 @@
                 <!-- Sub-menu Setup -->
                 <li class="nav-item">
                     <a href="<?= base_url('admin/ordner'); ?>" class="sub-link <?= url_is('admin/ordner') ? 'active' : '' ?> px-4">
-                        <i class="fa-solid fa-folder-closed me-1"></i></i></i> <span>Ordner</span>
+                        <i class="fa-solid fa-folder-plus me-1"></i> <span>Ordner</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="<?= base_url('admin/drpp'); ?>" class="sub-link <?= url_is('admin/drpp') ? 'active' : '' ?> px-4">
-                        <i class="fa-solid fa-money-check me-1"></i></i></i> <span>DRPP</span>
+                        <i class="fa-solid fa-money-check me-1"></i> <span>DRPP</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/sd'); ?>" class="sub-link <?= url_is('admin/sd') ? 'active' : '' ?> px-4">
+                        <i class="fa-solid fa-circle-dollar-to-slot me-1"></i><span>Sumber Dana</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="<?= base_url('admin/ppk'); ?>" class="sub-link <?= url_is('admin/ppk') ? 'active' : '' ?> px-4">
-                        <i class="fa-solid fa-id-card-clip me-1"></i> <span>PPK</span>
+                        <i class="fa-solid fa-building-user me-1"></i><span>PPK</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/pegawai'); ?>" class="sub-link <?= url_is('admin/pegawai') ? 'active' : '' ?> px-4">
+                        <i class="fa-regular fa-id-card me-1"></i> <span>Pegawai</span>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="<?= base_url('admin/kegiatan'); ?>" class="sub-link <?= url_is('admin/kegiatan') ? 'active' : '' ?> px-4">
-                        <i class="fa-solid fa-seedling me-1"></i> <span>Kegiatan</span>
+                        <i class="fa-solid fa-truck-pickup me-1"></i> <span>Kegiatan</span>
                     </a>
                 </li>
             </ul>
@@ -77,7 +87,7 @@
             <div class="dropdown px-1 pb-1">
                 <a href="#" class="d-flex align-items-center justify-content-center text-decoration-none text-dark dropdown-toggle"
                     id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="/img/ava.jpg" alt="user" width="32" height="36" class="rounded-circle me-3">
+                    <img src="/img/ava.jpg" alt="user" width="32" height="32" class="rounded-circle me-3">
                     <span class="d-none d-sm-inline fw-bold">Sucipto</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2">

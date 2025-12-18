@@ -1,7 +1,7 @@
 /* CSS DASHBOARD */
 
 body {
-    background-color: #e8f1f6; opacity: 0.95;
+    background-color: #ecf4f9; opacity: 0.95;
     color: #375b6b;
     font-family: 'Montserrat', sans-serif;
 }
@@ -39,9 +39,10 @@ body {
 
 /* sidebar */
 .logo {
-    width: 60px;
+    width: 55px;
     height: auto;
-    margin: 20px 10px 0 0px;
+    margin: 15px 10px 0 0px;
+    padding-bottom: 0;
 }
 
 .head {
@@ -50,6 +51,7 @@ body {
     font-style: italic;
     color: #375b6b;
     margin-top: 15px;
+    padding-bottom: 0;
 }
 
 .divider {
@@ -70,15 +72,15 @@ body {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding-bottom: 1rem;
+    padding-bottom: 0.5rem;
 }
 
 .sidebar small {
     display: block;
     padding: 0 1.5rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.05rem;
     color: #29414b;
-    font-size: 0.70rem !important;
+    font-size: 0.67rem !important;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -89,7 +91,7 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 15px 10px 15px;
-    margin: 3px 15px;
+    margin: 2px 15px;
     color: #375b6b;
     font-size: 0.95rem;
     font-weight: 500;
@@ -116,7 +118,7 @@ body {
     font-size: 1.15rem;
     width: 40px;
     text-align: center;
-    opacity: 0.9;
+    /* opacity: 0.93; */
 }
 
 .sub-link span {
