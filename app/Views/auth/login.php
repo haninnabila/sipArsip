@@ -1,81 +1,91 @@
-<?php
-    $config = config('Auth');
-?>
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'Login' ?></title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;700&display=swap" rel="stylesheet">
+    <title><?= $title ?></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back" />
 
     <!-- My CSS -->
-    <link rel="stylesheet" href="<?= base_url(); ?>/css/style.css">
+    <link rel="stylesheet" href="<?= base_url(); ?>/css/login.css">
 </head>
-
-<body class="gradient">
-    <div class="container">
-        <div class="row align-items-center" style="height: 100vh;">
-            <div class=" col-md-4 justify-content-center text-center align-items-center mx-auto">
-                <div class="mb-4">
-                    <button class="back-button" onclick="location.href='/'">
-                        <span class="material-symbols-outlined back-arrow">
-                            arrow_back
-                        </span>
-                    </button>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="d-flex align-items-center justify-content-center mb-2">
+                    <img src="<?= base_url(); ?>/img/logo.png" alt="sipArsip Logo" class="logo img-fluid me-3">
+                    <h1 class="logo-text">sipArsip.</h1>
                 </div>
-                <img src="<?= base_url(); ?>/img/logo.png" alt="sipArsip Logo" class="mt-4 mb-3 logo2 img-fluid">
-                <h3 class="text">Sistem Informasi Pengarsipan SPJ BPDAS Barito</h3>
+                <p class="mb-0">Sistem Informasi Pengarsipan SPJ BPDAS Barito</p>
+            </div>
 
-                <form action="<?= url_to('login') ?>" method="post">
+            <div class="login-body">
+                <!-- Notifikasi Success -->
+                <?php if (session()->has('success')): ?>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i><?= session('success') ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+                
+                <!-- Notifikasi Error -->
+                <?php if (session()->has('error')): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i><?= session('error') ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+                
+                <!-- Validasi Error -->
+                <?php if (session()->has('errors')): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Perhatian!</strong>
+                        <ul class="mb-0 mt-2">
+                            <?php foreach (session('errors') as $error): ?>
+                                <li><?= esc($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+                
+                <form action="<?= base_url('auth/attempt') ?>" method="POST">
                     <?= csrf_field() ?>
 
-                    <?php if ($config->validFields === ['email']): ?>
-                        <div class="form-group">
-                            <label for="email" class="form-label"></label>
-                            <input type="email" name="login" class="form-control <?php if (session('errors.login')) : ?>is-invalid<?php endif ?>" name="email" placeholder="<?= lang('Auth.email') ?>" value="<?= old('email'); ?>" required>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Email</label>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" class="form-control" 
+                                   placeholder="Masukkan email Anda" 
+                                   value="<?= old('email') ?>" required autofocus>
                         </div>
-                    <?php else: ?>
-                        <div class="form-group">
-                            <label for="username" class="form-label"></label>
-                            <input type="text" class="form-control <?php if (session('errors.login')) : ?>is-invalid<?php endif ?>" name="username" placeholder="<?= lang('Auth.emailOrUsername') ?>" value="<?= old('email'); ?>" required>
-                            <small id="emailHelp" name="login" class="form-text info"><?= lang('Auth.weNeverShare'); ?></small>
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="form-group mb-4">
-                        <label for="password" class="form-label"></label>
-                        <input type="password" name="password" class="form-control <?php if (session('errors.password')) : ?>is-invalid<?php endif ?>" placeholder="<?= lang('Auth.password') ?>" autocomplete="off" required>
                     </div>
-                    <?php if ($config->allowRemembering): ?>
-                        <div class="form-check d-flex justify-content-start ms-1">
-                            <input type="checkbox" name="remember" class="form-check-input" <?php if (old('remember')) : ?> checked <?php endif ?>>
-                            <label class="form-check-label text-light ms-2" for="rememberCheck"><?= lang('Auth.rememberMe') ?></label>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" class="form-control" 
+                                   placeholder="Masukkan password Anda" required>
                         </div>
-                    <?php endif; ?>
-                    <br>
-                    <button type="submit" name="login" class="btn btn-light" style="--bs-btn-padding-x: 2.5rem;"><?= lang('Auth.loginAction') ?></button>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-login w-100">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </button>
+                    
+                    <div class="mt-4 text-center text-muted small">
+                        <small class=" m-2">Hak Cipta Dilindungi © <?= date('Y'); ?></small>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <script>
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('password');
-
-        togglePassword.addEventListener('click', () => {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            togglePassword.classList.toggle('fa-eye');
-            togglePassword.classList.toggle('fa-eye-slash');
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

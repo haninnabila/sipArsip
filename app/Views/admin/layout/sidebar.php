@@ -15,7 +15,7 @@
                 </li>
                 <!-- Sub-menu Dashboard -->
                 <li class="nav-item">
-                    <a href="<?= base_url('/'); ?>" class="sub-link <?= url_is('/') ? 'active' : '' ?> px-4">
+                    <a href="<?= base_url('/'); ?>" class="sub-link <?= url_is('/admin/dashboard') ? 'active' : '' ?> px-4">
                         <i class="fas fa-house-chimney me-1"></i> <span>Dashboard</span>
                     </a>
                 </li>
@@ -83,31 +83,41 @@
                 </li>
             </ul>
 
-            <hr class="divider mt-auto mb-3">
+            <!-- Dropdown Profil -->
+            <hr class="divider mt-auto mb-0">
             <div class="dropdown px-1 pb-1">
-                <a href="#" class="d-flex align-items-center justify-content-center text-decoration-none text-dark dropdown-toggle"
-                    id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="/img/ava.jpg" alt="user" width="32" height="32" class="rounded-circle me-3">
-                    <span class="d-none d-sm-inline fw-bold">Sucipto</span>
+                <a class="sub-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar me-2">
+                        <?php if (session()->get('foto_profil')): ?>
+                            <img src="<?= base_url(session()->get('foto_profil')) ?>" 
+                                alt="<?= session()->get('nama') ?>" 
+                                class="rounded-circle" 
+                                width="30" 
+                                height="30"
+                                style="object-fit: cover;">
+                        <?php else: ?>
+                            <div class="avatar-placeholder">
+                                <?= strtoupper(substr(session()->get('nama'), 0, 2)) ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <span class="flex-grow-1"><?= session()->get('nama') ?></span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2">
+                <ul class="dropdown-menu">
                     <li>
-                        <a class="dropdown-item py-2 px-3 d-flex align-items-center" href="#">
-                            <i class="fas fa-user-edit me-3 text-primary"></i> Edit Profil
+                        <a class="dropdown-item" href="<?= base_url('admin/profile') ?>">
+                            <i class="fas fa-user-circle me-2"></i> Profil Saya
                         </a>
                     </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <!-- Logout -->
                     <li>
-                        <a class="dropdown-item py-2 px-3 d-flex align-items-center" href="#">
-                            <i class="fas fa-cog me-3 text-secondary"></i> Pengaturan
-                        </a>
-                    </li>
-                    <li>
-                        <hr class="dropdown-divider my-1">
-                    </li>
-                    <li>
-                        <a class="dropdown-item py-1 px-3 text-danger fw-semibold d-flex align-items-center" href="/">
-                            <i class="fas fa-sign-out-alt me-3"></i> Keluar
-                        </a>
+                        <form action="<?= base_url('auth/logout') ?>" method="POST">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="dropdown-item text-danger">
+                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                            </button>
+                        </form>
                     </li>
                 </ul>
             </div>

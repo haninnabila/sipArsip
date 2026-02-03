@@ -3,82 +3,111 @@
 use CodeIgniter\Router\RouteCollection;
 
 /**
- * @var RouteCollection $routes
+ * @var RouteCollection
  */
 $routes->setAutoRoute(true);
 
-// LANDING PAGE
-$routes->get('/home', 'auth\LandingPage::index');
-$routes->get('/auth/login', 'auth\LandingPage::login');
+// Redirect root ke login
+$routes->get('/', function() {
+    return redirect()->to('/auth/login');
+});
 
-// DAHSBOARD
-$routes->get('/', 'admin\Dashboard::index');
+// Auth Routes
+$routes->group('auth', function($routes) {
+    $routes->get('login', 'auth\Auth::login');
+    $routes->post('attempt', 'auth\Auth::attemptLogin');
+    $routes->post('logout', 'auth\Auth::logout');
+});
 
-// USERS
-$routes->get('/admin/users', 'admin\Dashboard::users');
+// Routes (perlu login)
+$routes->group('admin', ['filter' => 'auth'], function($routes) {
 
-// UP/TUP
-$routes->get('/admin/up_tup', 'admin\UpTup::index');
-$routes->post('admin/up_tup/store', 'admin\UpTup::store');
-$routes->get('admin/up_tup/getEdit/(:num)', 'admin\UpTup::getEdit/$1');
-$routes->post('admin/up_tup/update/(:num)', 'admin\UpTup::update/$1');
-$routes->get('admin/up_tup/delete/(:num)', 'admin\UpTup::delete/$1');
-$routes->get('admin/up_tup/download/(:num)', 'admin\UpTup::download/$1');
+    // DAHSBOARD
+    $routes->get('dashboard', 'admin\Dashboard::index');
 
-// LS BENDAHARA
-$routes->get('/admin/ls', 'admin\Ls::index');
-$routes->post('admin/ls/store', 'admin\Ls::store');
-$routes->get('admin/ls/getEdit/(:num)', 'admin\Ls::getEdit/$1');
-$routes->post('admin/ls/update/(:num)', 'admin\Ls::update/$1');
-$routes->get('admin/ls/delete/(:num)', 'admin\Ls::delete/$1');
-$routes->get('admin/ls/download/(:num)', 'admin\Ls::download/$1');
+    // UP/TUP
+    $routes->get('up_tup', 'admin\UpTup::index');
+    $routes->post('up_tup/store', 'admin\UpTup::store');
+    $routes->get('up_tup/getEdit/(:num)', 'admin\UpTup::getEdit/$1');
+    $routes->post('up_tup/update/(:num)', 'admin\UpTup::update/$1');
+    $routes->get('up_tup/delete/(:num)', 'admin\UpTup::delete/$1');
+    $routes->get('up_tup/download/(:num)', 'admin\UpTup::download/$1');
 
-// KKP
-$routes->get('/admin/kkp', 'admin\Kkp::index');
-$routes->post('admin/kkp/store', 'admin\Kkp::store');
-$routes->get('admin/kkp/getEdit/(:num)', 'admin\Kkp::getEdit/$1');
-$routes->post('admin/kkp/update/(:num)', 'admin\Kkp::update/$1');
-$routes->get('admin/kkp/delete/(:num)', 'admin\Kkp::delete/$1');
-$routes->get('admin/kkp/download/(:num)', 'admin\Kkp::download/$1');
+    // LS BENDAHARA
+    $routes->get('ls', 'admin\Ls::index');
+    $routes->post('ls/store', 'admin\Ls::store');
+    $routes->get('ls/getEdit/(:num)', 'admin\Ls::getEdit/$1');
+    $routes->post('ls/update/(:num)', 'admin\Ls::update/$1');
+    $routes->get('ls/delete/(:num)', 'admin\Ls::delete/$1');
+    $routes->get('ls/download/(:num)', 'admin\Ls::download/$1');
 
-// ORDNER
-$routes->get('/admin/ordner', 'admin\Ordner::index');
-$routes->post('admin/ordner/store', 'admin\Ordner::store');
-$routes->get('admin/ordner/getEdit/(:num)', 'admin\Ordner::getEdit/$1');
-$routes->post('admin/ordner/update/(:num)', 'admin\Ordner::update/$1');
-$routes->get('admin/ordner/delete/(:num)', 'admin\Ordner::delete/$1');
+    // KKP
+    $routes->get('kkp', 'admin\Kkp::index');
+    $routes->post('kkp/store', 'admin\Kkp::store');
+    $routes->get('kkp/getEdit/(:num)', 'admin\Kkp::getEdit/$1');
+    $routes->post('kkp/update/(:num)', 'admin\Kkp::update/$1');
+    $routes->get('kkp/delete/(:num)', 'admin\Kkp::delete/$1');
+    $routes->get('kkp/download/(:num)', 'admin\Kkp::download/$1');
 
-// DRPP
-$routes->get('/admin/drpp', 'admin\Drpp::index');
-$routes->post('admin/drpp/store', 'admin\Drpp::store');
-$routes->get('admin/drpp/getEdit/(:num)', 'admin\Drpp::getEdit/$1');
-$routes->post('admin/drpp/update/(:num)', 'admin\Drpp::update/$1');
-$routes->get('admin/drpp/delete/(:num)', 'admin\Drpp::delete/$1');
+    // ORDNER
+    $routes->get('ordner', 'admin\Ordner::index');
+    $routes->post('ordner/store', 'admin\Ordner::store');
+    $routes->get('ordner/getEdit/(:num)', 'admin\Ordner::getEdit/$1');
+    $routes->post('ordner/update/(:num)', 'admin\Ordner::update/$1');
+    $routes->get('ordner/delete/(:num)', 'admin\Ordner::delete/$1');
 
-// SD
-$routes->get('/admin/sd', 'admin\Sd::index');
-$routes->post('admin/sd/store', 'admin\Sd::store');
-$routes->get('admin/sd/getEdit/(:num)', 'admin\Sd::getEdit/$1');
-$routes->post('admin/sd/update/(:num)', 'admin\Sd::update/$1');
-$routes->get('admin/sd/delete/(:num)', 'admin\Sd::delete/$1');
+    // DRPP
+    $routes->get('drpp', 'admin\Drpp::index');
+    $routes->post('drpp/store', 'admin\Drpp::store');
+    $routes->get('drpp/getEdit/(:num)', 'admin\Drpp::getEdit/$1');
+    $routes->post('drpp/update/(:num)', 'admin\Drpp::update/$1');
+    $routes->get('drpp/delete/(:num)', 'admin\Drpp::delete/$1');
 
-// PPK
-$routes->get('/admin/ppk', 'admin\Ppk::index');
-$routes->post('admin/ppk/store', 'admin\Ppk::store');
-$routes->get('admin/ppk/getEdit/(:num)', 'admin\Ppk::getEdit/$1');
-$routes->post('admin/ppk/update/(:num)', 'admin\Ppk::update/$1');
-$routes->get('admin/ppk/delete/(:num)', 'admin\Ppk::delete/$1');
+    // SD
+    $routes->get('sd', 'admin\Sd::index');
+    $routes->post('sd/store', 'admin\Sd::store');
+    $routes->get('sd/getEdit/(:num)', 'admin\Sd::getEdit/$1');
+    $routes->post('sd/update/(:num)', 'admin\Sd::update/$1');
+    $routes->get('sd/delete/(:num)', 'admin\Sd::delete/$1');
 
-// Pegawai
-$routes->get('/admin/pegawai', 'admin\Pegawai::index');
-$routes->post('admin/pegawai/store', 'admin\Pegawai::store');
-$routes->get('admin/pegawai/getEdit/(:num)', 'admin\Pegawai::getEdit/$1');
-$routes->post('admin/pegawai/update/(:num)', 'admin\Pegawai::update/$1');
-$routes->get('admin/pegawai/delete/(:num)', 'admin\Pegawai::delete/$1');
+    // PPK
+    $routes->get('ppk', 'admin\Ppk::index');
+    $routes->post('ppk/store', 'admin\Ppk::store');
+    $routes->get('ppk/getEdit/(:num)', 'admin\Ppk::getEdit/$1');
+    $routes->post('ppk/update/(:num)', 'admin\Ppk::update/$1');
+    $routes->get('ppk/delete/(:num)', 'admin\Ppk::delete/$1');
 
-// KEGIATAN
-$routes->get('/admin/kegiatan', 'admin\Kegiatan::index');
-$routes->post('admin/kegiatan/store', 'admin\Kegiatan::store');
-$routes->get('admin/kegiatan/getEdit/(:num)', 'admin\Kegiatan::getEdit/$1');
-$routes->post('admin/kegiatan/update/(:num)', 'admin\Kegiatan::update/$1');
-$routes->get('admin/kegiatan/delete/(:num)', 'admin\Kegiatan::delete/$1');
+    // PEGAWAI
+    $routes->get('pegawai', 'admin\Pegawai::index');
+    $routes->post('pegawai/store', 'admin\Pegawai::store');
+    $routes->get('pegawai/getEdit/(:num)', 'admin\Pegawai::getEdit/$1');
+    $routes->post('pegawai/update/(:num)', 'admin\Pegawai::update/$1');
+    $routes->get('pegawai/delete/(:num)', 'admin\Pegawai::delete/$1');
+
+    // KEGIATAN
+    $routes->get('kegiatan', 'admin\Kegiatan::index');
+    $routes->post('kegiatan/store', 'admin\Kegiatan::store');
+    $routes->get('kegiatan/getEdit/(:num)', 'admin\Kegiatan::getEdit/$1');
+    $routes->post('kegiatan/update/(:num)', 'admin\Kegiatan::update/$1');
+    $routes->get('kegiatan/delete/(:num)', 'admin\Kegiatan::delete/$1');
+
+    // PROFILE
+    $routes->get('profile', 'admin\Profile::index');
+    $routes->post('profile/update', 'admin\Profile::update');
+    $routes->post('profile/updatePassword', 'admin\Profile::updatePassword');
+    $routes->post('profile/deleteFoto', 'admin\Profile::deleteFoto');
+});
+    
+// KHUSUS ADMIN (perlu role admin)
+$routes->group('admin', ['filter' => ['auth', 'role:admin']], function($routes) {
+    // HALAMAN USERS
+    $routes->get('users', 'admin\UserController::index');
+    $routes->post('users/store', 'admin\UserController::store');
+    $routes->get('users/getEdit/(:num)', 'admin\UserController::getEdit/$1');
+    $routes->post('users/update/(:num)', 'admin\UserController::update/$1');
+    $routes->get('users/delete/(:num)', 'admin\UserController::delete/$1');
+    $routes->post('users/resetPassword/(:num)', 'admin\UserController::resetPassword/$1');
+    $routes->post('users/toggleStatus/(:num)', 'admin\UserController::toggleStatus/$1');
+    $routes->post('users/deleteFoto/(:num)', 'admin\UserController::deleteFoto/$1');
+    $routes->get('users/activityLog', 'admin\UserController::activityLog');
+});

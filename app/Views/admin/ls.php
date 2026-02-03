@@ -52,20 +52,27 @@
                 <div class="small">Total<strong> <?= $totalData ?> </strong> arsip tersedia</div>
             </div>
         </div>
-        <div class="d-flex flex-wrap gap-3 mb-4">
-            <div class="position-relative flex-grow-1" style="max-width: 280px;">
+        <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+            <!-- SEARCH -->
+            <div class="position-relative flex-grow-1" style="max-width: 290px;">
                 <input type="text" id="tableSearch" class="form-control form-control-lg ps-5"
                     placeholder="Cari SPJ" autocomplete="off">
                 <i class="fas fa-search position-absolute ms-3 top-50 translate-middle-y text-muted"></i>
-                <small class="text-muted position-absolute end-0 top-50 translate-middle-y pe-3"
+                <small class="text-muted position-absolute end-0 top-50 translate-middle-y"
                     id="searchInfo">Total: <?= $totalData ?> SPJ</small>
+                <button type="button" id="clearTableSearch" class="btn-clear-search" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
-            <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#filterModal">
-                <i class="fas fa-filter"></i> Filter
-            </button>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#upTupModal" onclick="setTambahMode()">
-                <i class="fas fa-plus"></i> Tambah Data SPJ
-            </button>
+            <!-- BUTTON FILTER & TAMBAH DATA -->
+            <div class="d-flex gap-3 ms-auto flex-column flex-sm-row">
+                <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#filterModal">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#upTupModal" onclick="setTambahMode()">
+                    <i class="fas fa-plus"></i> Tambah Data SPJ
+                </button>
+            </div>
         </div>
 
         <!-- FILTER MODAL -->
@@ -82,7 +89,7 @@
                         <div class="mb-4">
                             <label class="form-label fw-bold text-dark">Tanggal SPJ:</label>
                             <input type="date" class="form-control form-control-lg shadow-sm" id="filterTanggal" style="height: 56px;">
-                            <small class="text-muted ms-2">Pilih tanggal untuk memfilter berdasarkan tahun</small>
+                            <small class="text-muted ms-2">Pilih tanggal untuk memfilter berdasarkan tanggal spj</small>
                         </div>
 
                         <!-- SUMBER DANA -->
@@ -112,12 +119,56 @@
                         <!-- KEGIATAN -->
                         <div class="mb-4">
                             <label class="form-label fw-bold text-dark">Kegiatan:</label>
-                            <select class="form-select form-select-lg shadow-sm" id="filterKegiatan" style="height: 56px;">
+                            
+                            <!-- Hidden select asli (untuk compatibility jika diperlukan) -->
+                            <select class="d-none" id="filterKegiatan">
                                 <option value="">-- Pilih Kegiatan --</option>
                                 <?php foreach ($kegiatans as $k): ?>
-                                    <option value="<?= htmlspecialchars($k['kegiatan']) ?>"><?= htmlspecialchars($k['kegiatan']) ?></option>
+                                    <option value="<?= htmlspecialchars($k['kegiatan']) ?>">
+                                        <?= htmlspecialchars($k['kegiatan']) ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
+
+                            <!-- Custom Multi-Select Container -->
+                            <div class="multi-select-container" id="multiSelectKegiatanContainer">
+                                <!-- Toggle Button -->
+                                <div class="multi-select-toggle" id="multiSelectToggle">
+                                    <div class="multi-select-toggle-content" id="selectedKegiatanPills">
+                                        <span class="text-muted">-- Pilih Kegiatan --</span>
+                                    </div>
+                                    <i class="fas fa-chevron-down multi-select-toggle-icon"></i>
+                                </div>
+
+                                <!-- Dropdown Menu -->
+                                <div class="multi-select-dropdown" id="multiSelectDropdown">
+                                    <!-- Search Box -->
+                                    <div class="multi-select-search position-relative">
+                                        <i class="fas fa-search"></i>
+                                        <input 
+                                            type="text" 
+                                            id="multiSelectSearch" 
+                                            placeholder="Cari kegiatan..."
+                                            autocomplete="off"
+                                        >
+                                        <button type="button" id="clearSearchBtn" class="multi-select-clear-search">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Options List -->
+                                    <div class="multi-select-options" id="multiSelectOptions">
+                                        <!-- Diisi oleh JavaScript -->
+                                    </div>
+
+                                    <!-- Clear Button -->
+                                    <div class="multi-select-clear">
+                                        <button type="button" id="clearKegiatanSelection">
+                                            <i class="fa-regular fa-trash-can me-1"></i> Hapus Semua
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -294,12 +345,14 @@
                             <label for="id_sd" class="form-label fw-bold text-dark m-1">
                                 Sumber Dana <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select form-select-md" id="id_sd" name="id_sd" required>
-                                <option value="">-- Pilih Sumber Dana --</option>
-                                <?php foreach ($sumberDanas as $sd): ?>
-                                    <option value="<?= $sd['id'] ?>"><?= $sd['kd_sd'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <div class="sd-dropdown-wrapper">
+                                <select id="id_sd" name="id_sd" required>
+                                    <option value="">-- Pilih Sumber Dana --</option>
+                                    <?php foreach ($sumberDanas as $sd): ?>
+                                        <option value="<?= $sd['id'] ?>"><?= $sd['kd_sd'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Kode PPK -->
@@ -307,12 +360,14 @@
                             <label for="id_ppk" class="form-label fw-bold text-dark m-1">
                                 Kode PPK <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select form-select-md" id="id_ppk" name="id_ppk" required>
-                                <option value="">-- Pilih Kode PPK --</option>
-                                <?php foreach ($ppks as $ppk): ?>
-                                    <option value="<?= $ppk['id'] ?>"><?= $ppk['kd_ppk'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <div class="ppk-dropdown-wrapper">
+                                <select id="id_ppk" name="id_ppk" required>
+                                    <option value="">-- Pilih Kode PPK --</option>
+                                    <?php foreach ($ppks as $ppk): ?>
+                                        <option value="<?= $ppk['id'] ?>"><?= $ppk['kd_ppk'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Kegiatan -->
@@ -320,12 +375,14 @@
                             <label for="id_kegiatan" class="form-label fw-bold text-dark m-1">
                                 Kegiatan <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select form-select-md" id="id_kegiatan" name="id_kegiatan" required>
-                                <option value="">-- Pilih Kegiatan --</option>
-                                <?php foreach ($kegiatans as $k): ?>
-                                    <option value="<?= $k['id'] ?>"><?= $k['kegiatan'] ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <div class="kegiatan-dropdown-wrapper">
+                                <select id="id_kegiatan" name="id_kegiatan" required>
+                                    <option value="">-- Pilih Kegiatan --</option>
+                                    <?php foreach ($kegiatans as $k): ?>
+                                        <option value="<?= $k['id'] ?>"><?= $k['kegiatan'] ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Bulan Realisasi -->
@@ -455,87 +512,5 @@
     </div>
 </div>
 
-<script>
-    // SET MODE TAMBAH LS Bendahara
-    function setTambahMode() {
-        document.getElementById('modalTitle').textContent = 'Tambah Data LS Bendahara';
-        document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-        document.getElementById('formUpTup').action = '/admin/ls/store';
-        document.getElementById('upTupId').value = '';
-        
-        // Reset form
-        document.getElementById('id_sd').value = '';
-        document.getElementById('id_ppk').value = '';
-        document.getElementById('id_kegiatan').value = '';
-        document.getElementById('bln_realisasi').value = '';
-        document.getElementById('cara_bayar').value = '';
-        document.getElementById('no_spj').value = '';
-        document.getElementById('tgl_spj').value = '';
-        document.getElementById('akun').value = '';
-        document.getElementById('penerima').value = '';
-        document.getElementById('uraian').value = '';
-        document.getElementById('inputRupiah').value = '';
-        document.getElementById('file_path').value = '';
-        
-        // File required untuk tambah
-        document.getElementById('fileRequired').style.display = 'none';
-        document.getElementById('file_path').required = false;
-        document.getElementById('currentFile').style.display = 'none';
-    }
-
-    // SET MODE EDIT LS Bendahara
-    function setEditMode(id) {
-        document.getElementById('modalTitle').textContent = 'Edit Data LS Bendahara';
-        document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-        document.getElementById('formUpTup').action = '/admin/ls/update/' + id;
-        document.getElementById('upTupId').value = id;
-        
-        // File optional untuk edit
-        document.getElementById('fileRequired').style.display = 'none';
-        document.getElementById('file_path').required = false;
-        
-        // Fetch data
-        fetch(`/admin/ls/getEdit/${id}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.error) {
-                    alert('Data tidak ditemukan!');
-                    return;
-                }
-                
-                // Populate form
-                document.getElementById('id_sd').value = data.id_sd;
-                document.getElementById('id_ppk').value = data.id_ppk;
-                document.getElementById('id_kegiatan').value = data.id_kegiatan;
-                document.getElementById('bln_realisasi').value = data.bln_realisasi;
-                document.getElementById('cara_bayar').value = data.cara_bayar;
-                document.getElementById('no_spj').value = data.no_spj;
-                document.getElementById('tgl_spj').value = data.tgl_spj;
-                document.getElementById('akun').value = data.akun;
-                document.getElementById('penerima').value = data.penerima;
-                document.getElementById('uraian').value = data.uraian;
-                
-                // Format jumlah to Rupiah
-                const jumlah = parseInt(data.jumlah);
-                document.getElementById('inputRupiah').value = formatRupiah(jumlah.toString(), 'Rp ');
-                
-                // Show current file
-                if (data.file_path) {
-                    const fileName = data.file_path.split('/').pop();
-                    document.getElementById('currentFileName').textContent = fileName;
-                    document.getElementById('currentFile').style.display = 'block';
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Terjadi kesalahan saat mengambil data!');
-            });
-    }
-
-    // SET DELETE LINK
-    function setDeleteLink(url) {
-        document.getElementById('confirmDeleteBtn').href = url;
-    }
-</script>
 
 <?= $this->endSection(); ?>
