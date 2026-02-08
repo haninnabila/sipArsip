@@ -4,6 +4,7 @@ namespace App\Controllers\auth;
 
 use App\Controllers\BaseController;
 use App\Models\UserModel;
+use CodeIgniter\I18n\Time;
 
 class Auth extends BaseController
 {
@@ -33,10 +34,10 @@ class Auth extends BaseController
                 ]
             ],
             'password' => [
-                'rules' => 'required|min_length[8]',
+                'rules' => 'required|min_length[6]',
                 'errors' => [
                     'required' => 'Password harus diisi',
-                    'min_length' => 'Password minimal 8 karakter'
+                    'min_length' => 'Password minimal 6 karakter'
                 ]
             ]
         ];
@@ -59,6 +60,13 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('error', 'Password salah.');
         }
         
+        // Update last_login (pakai skipValidation gsn aman dari rules model)
+        $userModel->skipValidation(true);
+        $userModel->update($user['id'], [
+            'last_login' => Time::now()->toDateTimeString() // mengikuti appTimezone
+        ]);
+        $userModel->skipValidation(false);
+
         // Set session
         session()->set([
             'user_id' => $user['id'],

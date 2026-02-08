@@ -41,7 +41,7 @@
         <h1 class="heading">Pegawai</h1>
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
             <p class="sub-heading">Kelola Data Pegawai</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data Pegawai
             </button>
         </div>
@@ -72,13 +72,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#ppkModal" 
-                                        onclick="setEditMode(<?= $peg['id'] ?>, '<?= addslashes($peg['nip']) ?>', '<?= addslashes($peg['nama']) ?>')"
+                                        onclick="setEditModeSetup(<?= $peg['id'] ?>, '<?= addslashes($peg['nip']) ?>', '<?= addslashes($peg['nama']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm ms-1" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/pegawai/delete/' . $peg['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/pegawai/delete/' . $peg['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>
@@ -173,29 +173,5 @@
         </div>
     </div>
 </div>
-
-<script>
-function setTambahMode() {
-    document.getElementById('modalTitle').textContent = 'Tambah Data Pegawai';
-    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-    document.getElementById('formPegawai').action = '<?= base_url('admin/pegawai/store') ?>';
-    document.getElementById('pegawaiId').value = '';
-    document.getElementById('nip').value = '';
-    document.getElementById('nama').value = '';
-}
-
-function setEditMode(id, nip, nama) {
-    document.getElementById('modalTitle').textContent = 'Edit Data Pegawai';
-    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-    document.getElementById('formPegawai').action = '<?= base_url('admin/pegawai/update/') ?>' + id;
-    document.getElementById('pegawaiId').value = id;
-    document.getElementById('nip').value = nip;
-    document.getElementById('nama').value = nama;
-}
-
-function setDeleteLink(url) {
-    document.getElementById('confirmDeleteBtn').href = url;
-}
-</script>
 
 <?= $this->endSection(); ?>

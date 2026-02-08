@@ -41,7 +41,7 @@
         <h1 class="heading">Ordner</h1>
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
             <p class="sub-heading">Kelola Data Ordner (UP/TUP)</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ordnerModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ordnerModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data Ordner
             </button>
         </div>
@@ -74,13 +74,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#ordnerModal" 
-                                        onclick="setEditMode(<?= $o['id'] ?>, '<?= $o['tahun'] ?>', '<?= $o['id_drpp'] ?>', '<?= $o['id_up'] ?>', '<?= addslashes($o['no_spj']) ?>')"
+                                        onclick="setEditModeSetup(<?= $o['id'] ?>, '<?= $o['tahun'] ?>', '<?= $o['id_drpp'] ?>', '<?= $o['id_up'] ?>', '<?= addslashes($o['no_spj']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/ordner/delete/' . $o['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/ordner/delete/' . $o['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>

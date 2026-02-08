@@ -41,7 +41,7 @@
         <h1 class="heading">Sumber Dana</h1>
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
             <p class="sub-heading">Kelola Data Sumber Dana</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data SD
             </button>
         </div>
@@ -72,13 +72,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#ppkModal" 
-                                        onclick="setEditMode(<?= $s['id'] ?>, '<?= addslashes($s['kd_sd']) ?>', '<?= addslashes($s['keterangan']) ?>')"
+                                        onclick="setEditModeSetup(<?= $s['id'] ?>, '<?= addslashes($s['kd_sd']) ?>', '<?= addslashes($s['keterangan']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/sd/delete/' . $s['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/sd/delete/' . $s['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>
@@ -173,29 +173,5 @@
         </div>
     </div>
 </div>
-
-<script>
-function setTambahMode() {
-    document.getElementById('modalTitle').textContent = 'Tambah Data Sumber Dana';
-    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-    document.getElementById('formSd').action = '<?= base_url('admin/sd/store') ?>';
-    document.getElementById('sdId').value = '';
-    document.getElementById('kd_sd').value = '';
-    document.getElementById('keterangan').value = '';
-}
-
-function setEditMode(id, kd_sd, keterangan) {
-    document.getElementById('modalTitle').textContent = 'Edit Data Sumber Dana';
-    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-    document.getElementById('formSd').action = '<?= base_url('admin/sd/update/') ?>' + id;
-    document.getElementById('sdId').value = id;
-    document.getElementById('kd_sd').value = kd_sd;
-    document.getElementById('keterangan').value = keterangan;
-}
-
-function setDeleteLink(url) {
-    document.getElementById('confirmDeleteBtn').href = url;
-}
-</script>
 
 <?= $this->endSection(); ?>

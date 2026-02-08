@@ -40,7 +40,7 @@
         </div>
 
         <h1 class="heading">Profil Saya</h1>
-        <p class="sub-heading">Kelola Informasi Profil Anda</p>
+        <p class="sub-heading">Kelola Profil Anda</p>
         
         <div class="row">
             <!-- CARD PROFIL -->
@@ -91,7 +91,7 @@
                                 <i class="fas fa-clock text-muted me-2"></i>
                                 <strong>Terakhir Login:</strong><br>
                                 <small class="text-muted ms-4">
-                                    <?= $user['last_login'] ? date('d/m/Y H:i', strtotime($user['last_login'])) : 'Belum pernah login' ?>
+                                    <?= $user['last_login'] ? \CodeIgniter\I18n\Time::parse($user['last_login']) ->format('d/m/Y h:i A') : 'Belum pernah login'?>
                                 </small>
                             </p>
                             <p class="mb-0">

@@ -49,14 +49,14 @@ class Profile extends BaseController {
 
         // Validasi input
         $rules = [
-            'nama' => 'required|min_length[3]|max_length[100]'
+            'nama'  => 'required|min_length[3]|max_length[100]',
+            'email' => 'required|valid_email|max_length[100]',
+            'foto_profil' => 'permit_empty|is_image[foto_profil]|mime_in[foto_profil,image/jpg,image/jpeg,image/png,image/gif,image/webp]|max_size[foto_profil,2048]'
         ];
 
         // Validasi Email: cek unique jika email berubah
         if ($newEmail !== $user['email']) {
-            $rules['email'] = 'required|valid_email|is_unique[users.email]';
-        } else {
-            $rules['email'] = 'required|valid_email';
+            $rules['email'] .= '|is_unique[users.email,id,' . $userId . ']';
         }
 
         if (!$this->validate($rules)) {
@@ -95,8 +95,9 @@ class Profile extends BaseController {
             'foto_profil' => $fotoProfilPath
         ];
 
-        // Update user
+        $this->userModel->skipValidation(true);
         $updated = $this->userModel->update($userId, $data);
+        $this->userModel->skipValidation(false);
 
         if ($updated) {
             // Update session
@@ -154,10 +155,13 @@ class Profile extends BaseController {
             return redirect()->back()->with('error', 'Password lama tidak sesuai!');
         }
 
+        $this->userModel->skipValidation(true);
+
         // Update password
         $updated = $this->userModel->update($userId, [
             'password' => password_hash($newPassword, PASSWORD_DEFAULT)
         ]);
+        $this->userModel->skipValidation(false);
 
         if ($updated) {
             // Log aktivitas
@@ -190,8 +194,10 @@ class Profile extends BaseController {
             unlink(ROOTPATH . 'public/' . $user['foto_profil']);
         }
 
+        $this->userModel->skipValidation(true);
         // Update database
         $updated = $this->userModel->update($userId, ['foto_profil' => null]);
+        $this->userModel->skipValidation(false);
 
         if ($updated) {
             // Update session

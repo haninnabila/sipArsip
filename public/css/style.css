@@ -1,14 +1,17 @@
 /* CSS SEMUA HALAMAN */
 
 body {
-    background-color: #f1f6fa; opacity: 0.95;
+    background-color: #f1f6fa;
     color: #375b6b;
     font-family: 'Montserrat', sans-serif;
 }
 
+body.has-sidebar .main-content {
+    padding-left: 270px;
+}
+
 .main-content {
     margin-left: 0;
-    padding-left: 270px;
     transition: padding-left 0.3s ease;
     /* width: 100%; */
 }
@@ -91,7 +94,7 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 15px 10px 15px;
-    margin: 2px 15px;
+    margin: 0px 15px;
     color: #375b6b;
     font-size: 0.95rem;
     font-weight: 500;
@@ -1031,14 +1034,14 @@ body {
 
 .col-s2 {
     text-align: center;
-    min-width: 45px;
+    min-width: 80px;
     word-wrap: break-word;
     white-space: normal;
 }
 
 .col-s3 {
     text-align: left;
-    min-width: 65px;
+    min-width: 70px;
     word-wrap: break-word;
     white-space: normal;
 }

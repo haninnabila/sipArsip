@@ -41,7 +41,7 @@
         <h1 class="heading">DRPP</h1>
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap">
             <p class="sub-heading">Kelola Data DRPP (UP/TUP)</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#drppModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#drppModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data DRPP
             </button>
         </div>
@@ -72,13 +72,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#drppModal" 
-                                        onclick="setEditMode(<?= $d['id'] ?>, '<?= addslashes($d['no_drpp']) ?>', '<?= addslashes($d['jml_lampiran']) ?>')"
+                                        onclick="setEditModeSetup(<?= $d['id'] ?>, '<?= addslashes($d['no_drpp']) ?>', '<?= addslashes($d['jml_lampiran']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/drpp/delete/' . $d['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/drpp/delete/' . $d['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>
@@ -173,29 +173,5 @@
         </div>
     </div>
 </div>
-
-<script>
-function setTambahMode() {
-    document.getElementById('modalTitle').textContent = 'Tambah Data DRPP';
-    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-    document.getElementById('formDrpp').action = '<?= base_url('admin/drpp/store') ?>';
-    document.getElementById('drppId').value = '';
-    document.getElementById('no_drpp').value = '';
-    document.getElementById('jml_lampiran').value = '';
-}
-
-function setEditMode(id, no_drpp, jml_lampiran) {
-    document.getElementById('modalTitle').textContent = 'Edit Data DRPP';
-    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-    document.getElementById('formDrpp').action = '<?= base_url('admin/drpp/update/') ?>' + id;
-    document.getElementById('drppId').value = id;
-    document.getElementById('no_drpp').value = no_drpp;
-    document.getElementById('jml_lampiran').value = jml_lampiran;
-}
-
-function setDeleteLink(url) {
-    document.getElementById('confirmDeleteBtn').href = url;
-}
-</script>
 
 <?= $this->endSection(); ?>

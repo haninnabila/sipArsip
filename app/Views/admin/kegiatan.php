@@ -41,7 +41,7 @@
         <h1 class="heading">Kegiatan</h1>
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
             <p class="sub-heading">Kelola Data Kegiatan</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#kegiatanModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#kegiatanModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data Kegiatan
             </button>
         </div>
@@ -70,13 +70,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#kegiatanModal" 
-                                        onclick="setEditMode(<?= $k['id'] ?>, '<?= addslashes($k['kegiatan']) ?>')"
+                                        onclick="setEditModeSetup(<?= $k['id'] ?>, '<?= addslashes($k['kegiatan']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/kegiatan/delete/' . $k['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/kegiatan/delete/' . $k['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>
@@ -158,27 +158,5 @@
         </div>
     </div>
 </div>
-
-<script>
-function setTambahMode() {
-    document.getElementById('modalTitle').textContent = 'Tambah Data Kegiatan';
-    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-    document.getElementById('formKegiatan').action = '<?= base_url('admin/kegiatan/store') ?>';
-    document.getElementById('kegiatanId').value = '';
-    document.getElementById('kegiatan').value = '';
-}
-
-function setEditMode(id, namaKegiatan) {
-    document.getElementById('modalTitle').textContent = 'Edit Data Kegiatan';
-    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-    document.getElementById('formKegiatan').action = '<?= base_url('admin/kegiatan/update/') ?>' + id;
-    document.getElementById('kegiatanId').value = id;
-    document.getElementById('kegiatan').value = namaKegiatan;
-}
-
-function setDeleteLink(url) {
-    document.getElementById('confirmDeleteBtn').href = url;
-}
-</script>
 
 <?= $this->endSection(); ?>

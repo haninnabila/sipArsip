@@ -41,7 +41,7 @@
         <h1 class="heading">PPK</h1>
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
             <p class="sub-heading">Kelola Data PPK (Seksi)</p>
-            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahMode()">
+            <button type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal" data-bs-target="#ppkModal" onclick="setTambahModeSetup()">
                 <i class="fas fa-plus"></i> Tambah Data PPK
             </button>
         </div>
@@ -72,13 +72,13 @@
                                 <button type="button" class="btn btn-warning btn-sm" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#ppkModal" 
-                                        onclick="setEditMode(<?= $p['id'] ?>, '<?= addslashes($p['kd_ppk']) ?>', '<?= addslashes($p['keterangan']) ?>')"
+                                        onclick="setEditModeSetup(<?= $p['id'] ?>, '<?= addslashes($p['kd_ppk']) ?>', '<?= addslashes($p['keterangan']) ?>')"
                                         title="Edit">Edit
                                 </button>
                                 <button type="button" class="btn btn-danger btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#deleteConfirmModal"
-                                    onclick="setDeleteLink('<?= base_url('admin/ppk/delete/' . $p['id']) ?>')"
+                                    onclick="setDeleteLinkSetup('<?= base_url('admin/ppk/delete/' . $p['id']) ?>')"
                                     title="Hapus">Hapus
                                 </button>
                             </td>
@@ -174,29 +174,5 @@
         </div>
     </div>
 </div>
-
-<script>
-function setTambahMode() {
-    document.getElementById('modalTitle').textContent = 'Tambah Data PPK';
-    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
-    document.getElementById('formPpk').action = '<?= base_url('admin/ppk/store') ?>';
-    document.getElementById('ppkId').value = '';
-    document.getElementById('kd_ppk').value = '';
-    document.getElementById('keterangan').value = '';
-}
-
-function setEditMode(id, kd_ppk, keterangan) {
-    document.getElementById('modalTitle').textContent = 'Edit Data PPK';
-    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
-    document.getElementById('formPpk').action = '<?= base_url('admin/ppk/update/') ?>' + id;
-    document.getElementById('ppkId').value = id;
-    document.getElementById('kd_ppk').value = kd_ppk;
-    document.getElementById('keterangan').value = keterangan;
-}
-
-function setDeleteLink(url) {
-    document.getElementById('confirmDeleteBtn').href = url;
-}
-</script>
 
 <?= $this->endSection(); ?>

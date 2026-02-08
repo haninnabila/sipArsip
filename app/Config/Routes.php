@@ -96,6 +96,29 @@ $routes->group('admin', ['filter' => 'auth'], function($routes) {
     $routes->post('profile/update', 'admin\Profile::update');
     $routes->post('profile/updatePassword', 'admin\Profile::updatePassword');
     $routes->post('profile/deleteFoto', 'admin\Profile::deleteFoto');
+
+    // REPORT
+    $routes->get('report/laporan', 'admin\Report::index');
+
+    // Report #1: UP/TUP
+    $routes->get('report/rekap-up-tup', 'admin\Report::rekapUpTup');
+    $routes->post('report/rekap-up-tup/pdf', 'admin\Report::generateRekapUpTupPdf');
+    
+    // Report #2: LS
+    $routes->get('report/rekap-ls', 'admin\Report::rekapLs');
+    $routes->post('report/rekap-ls/pdf', 'admin\Report::generateRekapLsPdf');
+
+    // Report #3: KKP
+    $routes->get('report/rekap-kkp', 'admin\Report::rekapKkp');
+    $routes->post('report/rekap-kkp/pdf', 'admin\Report::generateRekapKkpPdf');
+
+    // Report #4: DRPP & Lampiran
+    $routes->get('report/drpp-lampiran', 'admin\Report::drppLampiran');
+    $routes->post('report/drpp-lampiran/pdf', 'admin\Report::generateDrppLampiranPdf');
+
+    // Report #5: Log Aktivitas
+    $routes->get('report/log-aktivitas', 'admin\Report::logAktivitas');
+    $routes->post('report/log-aktivitas/pdf', 'admin\Report::generateLogAktivitasPdf');
 });
     
 // KHUSUS ADMIN (perlu role admin)

@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="<?= base_url(); ?>/css/style.css">
 </head>
 
-<body>
+<body class="has-sidebar">
     <?= $this->include('admin/layout/sidebar'); ?>
 
     <?= $this->renderSection('content'); ?>

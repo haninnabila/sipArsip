@@ -12,8 +12,8 @@ document.querySelectorAll('.auto-dismiss').forEach(alert => {
     }, duration);
 });
 
-// ==== MODAL TAMBAH, EDIT, DAN HAPUS ARSIP =====
-// SET MODE TAMBAH - UNIVERSAL UNTUK SEMUA HALAMAN
+// ==== MODAL TAMBAH, EDIT, DAN HAPUS ARSIP (UP/TUP, LS, & KKP) =====
+// SET MODE TAMBAH - UNIVERSAL UNTUK SEMUA HALAMAN ARSIP
 function setTambahMode() {
     console.log('=== setTambahMode called for page:', currentPage);
     
@@ -83,7 +83,7 @@ function setTambahMode() {
     console.log('✅ All dropdowns reset for Tambah mode');
 }
 
-// SET MODE EDIT - UNTUK SEMUA HALAMAN
+// SET MODE EDIT - UNTUK SEMUA HALAMAN ARSIP (UP/TUP, LS, & KKP)
 function setEditMode(id) {
     console.log('=== setEditMode called for page:', currentPage, 'ID:', id);
     
@@ -203,13 +203,267 @@ function setEditMode(id) {
         });
 }
 
-// SET DELETE LINK - UNIVERSAL
+// SET DELETE LINK - UNTUK SEMUA HALAMAN ARSIP (UP/TUP, LS, & KKP)
 function setDeleteLink(url) {
     const confirmBtn = document.getElementById('confirmDeleteBtn');
     if (confirmBtn) {
         confirmBtn.href = url;
     }
 }
+
+
+// ==== MODAL TAMBAH, EDIT, DAN HAPUS SETUP (ORDNER, DRPP, SUMBER DANA, PPK, PEGAWAI, DAN KEGIATAN) =====
+// Deteksi halaman setup
+function getCurrentSetupPage() {
+    const path = window.location.pathname.toLowerCase();
+    
+    if (path.includes('/ordner')) return 'ordner';
+    if (path.includes('/drpp')) return 'drpp';
+    if (path.includes('/sd')) return 'sd';
+    if (path.includes('/ppk')) return 'ppk';
+    if (path.includes('/pegawai')) return 'pegawai';
+    if (path.includes('/kegiatan')) return 'kegiatan';
+    
+    return null;
+}
+
+const currentSetupPage = getCurrentSetupPage();
+
+// Config setiap halaman setup
+const setupPageConfig = {
+    'ordner': {
+        modalTitle: {
+            add: 'Tambah Data Ordner',
+            edit: 'Edit Data Ordner'
+        },
+        formId: 'formOrdner',
+        formAction: {
+            add: '/admin/ordner/store',
+            edit: '/admin/ordner/update/'
+        },
+        fields: ['tahun', 'ordner', 'id_drpp', 'id_up']
+    },
+    'drpp': {
+        modalTitle: {
+            add: 'Tambah Data DRPP',
+            edit: 'Edit Data DRPP'
+        },
+        formId: 'formDrpp',
+        formAction: {
+            add: '/admin/drpp/store',
+            edit: '/admin/drpp/update/'
+        },
+        fields: ['no_drpp', 'jml_lampiran']
+    },
+    'sd': {
+        modalTitle: {
+            add: 'Tambah Data Sumber Dana',
+            edit: 'Edit Data Sumber Dana'
+        },
+        formId: 'formSd',
+        formAction: {
+            add: '/admin/sd/store',
+            edit: '/admin/sd/update/'
+        },
+        fields: ['kd_sd', 'keterangan']
+    },
+    'ppk': {
+        modalTitle: {
+            add: 'Tambah Data PPK',
+            edit: 'Edit Data PPK'
+        },
+        formId: 'formPpk',
+        formAction: {
+            add: '/admin/ppk/store',
+            edit: '/admin/ppk/update/'
+        },
+        fields: ['kd_ppk', 'keterangan']
+    },
+    'pegawai': {
+        modalTitle: {
+            add: 'Tambah Data Pegawai',
+            edit: 'Edit Data Pegawai'
+        },
+        formId: 'formPegawai',
+        formAction: {
+            add: '/admin/pegawai/store',
+            edit: '/admin/pegawai/update/'
+        },
+        fields: ['nip', 'nama']
+    },
+    'kegiatan': {
+        modalTitle: {
+            add: 'Tambah Data Kegiatan',
+            edit: 'Edit Data Kegiatan'
+        },
+        formId: 'formKegiatan',
+        formAction: {
+            add: '/admin/kegiatan/store',
+            edit: '/admin/kegiatan/update/'
+        },
+        fields: ['kegiatan']
+    }
+};
+
+// SET MODE TAMBAH - UNTUK SEMUA HALAMAN SETUP
+function setTambahModeSetup() {
+    if (!currentSetupPage || !setupPageConfig[currentSetupPage]) return;
+    
+    const config = setupPageConfig[currentSetupPage];
+    
+    console.log(`=== setTambahModeSetup for: ${currentSetupPage}`);
+    
+    // Update modal
+    document.getElementById('modalTitle').textContent = config.modalTitle.add;
+    document.getElementById('modalIcon').className = 'fas fa-plus-circle me-2';
+    document.getElementById(config.formId).action = config.formAction.add;
+    
+    // Reset ID field (ada di semua form)
+    const idField = document.querySelector('input[name="id"]');
+    if (idField) idField.value = '';
+    
+    // Reset semua fields
+    config.fields.forEach(fieldName => {
+        const field = document.getElementById(fieldName);
+        if (field) field.value = '';
+    });
+
+    // Special handling untuk Ordner (tambah option SPJ yang sedang dipakai)
+    if (currentSetupPage === 'ordner') {
+        removeCurrentSpjOption();
+    }
+    
+    console.log('✅ Tambah mode setup ready');
+}
+
+// SET MODE EDIT - UNTUK SEMUA HALAMAN SETUP
+function setEditModeSetup(id, ...fieldValues) {
+    if (!currentSetupPage || !setupPageConfig[currentSetupPage]) return;
+    
+    const config = setupPageConfig[currentSetupPage];
+    
+    console.log(`=== setEditModeSetup for: ${currentSetupPage}, ID: ${id}`);
+    
+    // Update modal
+    document.getElementById('modalTitle').textContent = config.modalTitle.edit;
+    document.getElementById('modalIcon').className = 'fas fa-edit me-2';
+    document.getElementById(config.formId).action = config.formAction.edit + id;
+    
+    // Set ID
+    const idField = document.querySelector('input[name="id"]');
+    if (idField) idField.value = id;
+    
+    // Set field values
+    config.fields.forEach((fieldName, index) => {
+        const field = document.getElementById(fieldName);
+        if (field && fieldValues[index] !== undefined) {
+            field.value = fieldValues[index];
+        }
+    });
+    
+    // Special handling untuk Ordner
+    if (currentSetupPage === 'ordner') {
+        // bersihkan state lama
+        removeCurrentSpjOption();
+
+        // fieldValues untuk ordner: [tahun, ordner, id_drpp, id_up, no_spj]
+        const id_up = fieldValues[3];
+        const no_spj = fieldValues[4];
+        
+        console.log('Ordner edit - id_up:', id_up, 'no_spj:', no_spj);
+        
+        // Jika id_up ada, set value dropdown
+        if (id_up) {
+            // Jika no_spj tersedia, tampilkan label "(Sedang Digunakan)"
+            if (no_spj) {
+                addCurrentSpjOption(id_up, no_spj);
+            }
+            
+            // Set value dropdown setelah dibersihkan / ditambah option
+            setTimeout(() => {
+                const selectSpj = document.getElementById('id_up');
+                if (selectSpj) {
+                    selectSpj.value = id_up;
+                    console.log('✅ SPJ dropdown value set to:', id_up);
+                }
+            }, 50);
+        }
+    }
+    
+    console.log('✅ Edit mode setup ready');
+}
+
+// Tambah option SPJ yang sedang dipakai (khusus Ordner)
+function addCurrentSpjOption(id_up, no_spj) {
+    const selectSpj = document.getElementById('id_up');
+    if (!selectSpj) {
+        console.error('Dropdown id_up tidak ditemukan!');
+        return;
+    }
+
+    // Membersihkan state lama
+    removeCurrentSpjOption();
+    
+    // Cek apakah option sudah ada
+    const existingOption = selectSpj.querySelector(`option[value="${id_up}"]`);
+    
+    if (existingOption) {
+        // option sudah ada di list -> ubah text sementara
+        if (!existingOption.hasAttribute('data-original-text')) {
+            existingOption.setAttribute('data-original-text', existingOption.textContent);
+        }
+        existingOption.textContent = `${no_spj} (Sedang Digunakan)`;
+        existingOption.setAttribute('data-current', 'true');
+        console.log('✅ Marked existing SPJ as current:', no_spj);
+        return;
+    }
+
+    // jika option belum ada, buat option temp
+    const newOption = document.createElement('option');
+    newOption.value = id_up;
+    newOption.textContent = `${no_spj} (Sedang Digunakan)`;
+    newOption.setAttribute('data-current', 'true');
+    newOption.setAttribute('data-temp', 'true');
+
+    // taruh setelah placeholder
+    if (selectSpj.options.length > 1) {
+        selectSpj.insertBefore(newOption, selectSpj.options[1]);
+    } else {
+        selectSpj.appendChild(newOption);
+    }
+
+    console.log('✅ Added temp current SPJ option:', no_spj);
+}
+
+// Hapus option SPJ yang sedang dipakai (khusus Ordner)
+function removeCurrentSpjOption() {
+    const selectSpj = document.getElementById('id_up');
+    if (!selectSpj) return;
+
+    // Hapus option temp yang kita buat
+    selectSpj.querySelectorAll('option[data-current="true"][data-temp="true"]').forEach(opt => opt.remove());
+
+    // Mengembalikan text option asli yang pernah kita ubah
+    selectSpj.querySelectorAll('option[data-current="true"][data-original-text]').forEach(opt => {
+        opt.textContent = opt.getAttribute('data-original-text');
+        opt.removeAttribute('data-original-text');
+        opt.removeAttribute('data-current');
+    });
+
+    console.log('✅ Cleared current SPJ option(s)');
+}
+
+
+// SET DELETE LINK - UNTUK SEMUA HALAMAN SETUP
+function setDeleteLinkSetup(url) {
+    const confirmBtn = document.getElementById('confirmDeleteBtn');
+    if (confirmBtn) {
+        confirmBtn.href = url;
+    }
+}
+
+console.log('✅ Universal Setup script loaded');
+
 
 // ==== FORMAT RUPIAH =====
 function formatRupiah(angka, prefix = "Rp ") {
@@ -248,7 +502,9 @@ function getCurrentPage() {
         return 'ls';
     } else if (path.includes('/kkp') || title === 'KKP') {
         return 'kkp';
-    } 
+    } else if (path.includes('/ordner') || title === 'Ordner') {
+        return 'ordner';
+    }
     return 'unknown';
 }
 
@@ -800,6 +1056,11 @@ let kegiatanDropdown, drppDropdown, sdDropdown, ppkDropdown;
 
 // INISIALISASI DROPDOWN
 function initSimpleSearchableDropdowns() {
+    if (window.skipDropdownInit) {
+        console.log('Dropdown init skipped for Ordner page');
+        return;
+    }
+    
     console.log('=== Initializing Simple Searchable Dropdowns ===');
     console.log('Current page:', currentPage);
     
@@ -1314,5 +1575,3 @@ function deleteFotoProfil() {
         alert('Terjadi kesalahan saat menghapus foto!');
     });
 }
-
-console.log('✅ Profile script loaded');

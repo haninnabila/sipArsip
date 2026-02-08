@@ -24,6 +24,11 @@
                         <i class="fa-solid fa-user-group me-1"></i> <span>Users</span>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="<?= base_url('admin/report/laporan'); ?>" class="sub-link <?= url_is('admin/report/laporan') ? 'active' : '' ?> px-4">
+                        <i class="fa-solid fa-book me-1"></i><span>Report</span>
+                    </a>
+                </li>
 
                 <!-- Menu Arsip  -->
                 <li class="nav-group mb-1 mt-3">
@@ -68,7 +73,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="<?= base_url('admin/ppk'); ?>" class="sub-link <?= url_is('admin/ppk') ? 'active' : '' ?> px-4">
-                        <i class="fa-solid fa-building-user me-1"></i><span>PPK</span>
+                        <i class="fas fa-user-tie me-1"></i><span>PPK</span>
                     </a>
                 </li>
                 <li class="nav-item">
