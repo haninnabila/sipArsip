@@ -5,42 +5,36 @@ namespace App\Controllers\admin;
 use App\Models\UpTupModel;
 use App\Models\DrppModel;
 
-class UpTup extends BaseSpjController
-{
+class UpTup extends BaseSpjController {
     protected $viewName = 'up_tup';
     protected $routeName = 'up_tup';
     protected $entityName = 'UP/TUP';
     protected $tableName = 'up_tup';
     protected $drppModel;
 
-    public function __construct()
-    {
+    public function __construct() {
         parent::__construct();
         $this->mainModel = new UpTupModel();
         $this->drppModel = new DrppModel();
     }
 
-    protected function getSelectFields()
-    {
+    protected function getSelectFields() {
         return 'up_tup.*, sd.kd_sd, ppk.kd_ppk, drpp.no_drpp, kegiatan.kegiatan';
     }
 
-    protected function getAdditionalViewData()
-    {
+    protected function getAdditionalViewData() {
         return [
             'drpps' => $this->drppModel->findAll()
         ];
     }
 
-    protected function prepareDataForSave()
-    {
+    protected function prepareDataForSave() {
         $data = parent::prepareDataForSave();
         $data['id_drpp'] = $this->request->getPost('id_drpp');
         return $data;
     }
 
-    protected function getValidationRules($id = null)
-    {
+    protected function getValidationRules($id = null) {
         $rules = parent::getValidationRules($id);
         
         $rules['id_drpp'] = [
@@ -53,8 +47,7 @@ class UpTup extends BaseSpjController
         return $rules;
     }
 
-    protected function handleFileUpload($existingFile = null)
-    {
+    protected function handleFileUpload($existingFile = null) {
         $file = $this->request->getFile('file_path');
         
         // Menyimpan file lama jika tidak ada file baru
@@ -93,9 +86,8 @@ class UpTup extends BaseSpjController
         return "uploads/spj/{$tahun}/DRPP-{$drppPrefix}/{$fileName}";
     }
 
-    public function index()
-    {
-        $perPage = 5;
+    public function index() {
+        $perPage = 15;
 
         $allData = $this->mainModel
             ->select($this->getSelectFields())

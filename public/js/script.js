@@ -1376,7 +1376,7 @@ if (document.getElementById('activityLogModal')) {
                         <thead>
                             <tr>
                                 <th>Waktu</th>
-                                <th>Admin</th>
+                                <th>User</th>
                                 <th>Aksi</th>
                                 <th>Target User</th>
                                 <th>Deskripsi</th>

@@ -215,7 +215,7 @@
                     </thead>
                     <tbody id="tableBody">
                         <?php
-                        $perPage = 5;
+                        $perPage = 15;
                         $page = $pager->getCurrentPage('up_tup');
                         $no = ($page - 1) * $perPage + 1;
                         ?>

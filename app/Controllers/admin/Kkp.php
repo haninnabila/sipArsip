@@ -56,6 +56,6 @@ class Kkp extends BaseSpjController
             throw new \RuntimeException('Gagal mengupload file.');
         }
 
-        return "uploads/spj/{$tahun}/LS/{$fileName}";
+        return "uploads/spj/{$tahun}/KKP/{$fileName}";
     }
 }

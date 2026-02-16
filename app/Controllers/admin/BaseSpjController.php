@@ -269,11 +269,10 @@ abstract class BaseSpjController extends BaseController
                 ]
             ],
             'uraian' => [
-                'rules' => 'required|min_length[3]|max_length[255]',
+                'rules' => 'required|min_length[3]',
                 'errors' => [
                     'required' => 'Uraian harus diisi',
-                    'min_length' => 'Uraian minimal 3 karakter',
-                    'max_length' => 'Uraian maksimal 255 karakter'
+                    'min_length' => 'Uraian minimal 3 karakter'
                 ]
             ],
             'jumlah' => [
