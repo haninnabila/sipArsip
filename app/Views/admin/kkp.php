@@ -49,7 +49,7 @@
                 <div class="fw-bold fs-4">2025</div>
                 <!-- <div class="small"><strong>PPK : </strong> [RHL] </div> -->
                 <!-- <div class="small"><strong>No. SPJ : </strong>[1 - 53]</div> -->
-                <div class="small">Total<strong> <?= $totalData ?> </strong> arsip tersedia</div>
+                <div class="small">Total<strong> <?= $totalData ?> </strong> SPJ tersedia</div>
             </div>
         </div>
         <div class="d-flex align-items-center flex-wrap gap-3 mb-4">

@@ -27,6 +27,19 @@ abstract class BaseSpjController extends BaseController
         $this->kegiatanModel = new \App\Models\KegiatanModel();
     }
 
+    protected function redirectPreservePagination(string $flashType, string $message)
+    {
+        $referer = $this->request->getServer('HTTP_REFERER');
+
+        if (!empty($referer)) {
+            return redirect()->to($referer)->with($flashType, $message);
+        }
+
+        // fallback jika referer tidak ada
+        return redirect()->to('admin/' . $this->routeName)
+            ->with($flashType, $message);
+    }
+
     // Halaman Index
     public function index()
     {
@@ -89,8 +102,8 @@ abstract class BaseSpjController extends BaseController
         $data['file_path'] = $filePath;
 
         if ($this->mainModel->insert($data)) {
-            return redirect()->to('admin/' . $this->routeName)
-                ->with('success', 'Data ' . $this->entityName . ' berhasil ditambahkan!');
+            return $this->redirectPreservePagination(
+                'success', 'Data ' . $this->entityName . ' berhasil ditambahkan!');
         }
         
         return redirect()->back()->withInput()
@@ -102,8 +115,8 @@ abstract class BaseSpjController extends BaseController
     {
         $currentData = $this->mainModel->find($id);
         if (!$currentData) {
-            return redirect()->to('admin/' . $this->routeName)
-                ->with('error', 'Data tidak ditemukan!');
+            return $this->redirectPreservePagination(
+                'error', 'Data tidak ditemukan!');
         }
 
         if (!$this->validate($this->getValidationRules($id))) {
@@ -117,8 +130,8 @@ abstract class BaseSpjController extends BaseController
         $data['file_path'] = $filePath;
 
         if ($this->mainModel->update($id, $data)) {
-            return redirect()->to('admin/' . $this->routeName)
-                ->with('success', 'Data ' . $this->entityName . ' berhasil diupdate!');
+            return $this->redirectPreservePagination(
+                'success', 'Data ' . $this->entityName . ' berhasil diupdate!');
         }
         
         return redirect()->back()->withInput()
@@ -141,8 +154,8 @@ abstract class BaseSpjController extends BaseController
         }
 
         if ($this->mainModel->delete($id)) {
-            return redirect()->to('admin/' . $this->routeName)
-                ->with('success', 'Data ' . $this->entityName . ' berhasil dihapus!');
+            return $this->redirectPreservePagination(
+                'success', 'Data ' . $this->entityName . ' berhasil dihapus!');
         }
         
         return redirect()->to('admin/' . $this->routeName)
