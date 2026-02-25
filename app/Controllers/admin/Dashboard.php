@@ -5,25 +5,21 @@ namespace App\Controllers\admin;
 use App\Controllers\BaseController;
 use App\Models\UpTupModel;
 use App\Models\LsModel;
-// use App\Models\KkpModel;
+use App\Models\KkpModel;
 
 class Dashboard extends BaseController
 {
     public function index()
     {
-        $title = [
-            'title' => 'Dashboard | SipArsip',
-        ];
-
         $upTupModel = new UpTupModel();
         $lsModel    = new LsModel();
-        // $kkpModel   = new KkpModel();
+        $kkpModel   = new KkpModel();
 
         // Hitung total SPJ
         $totalSpj =
             $upTupModel->countAllResults() +
-            $lsModel->countAllResults();
-            // $kkpModel->countAllResults();
+            $lsModel->countAllResults() +
+            $kkpModel->countAllResults();
 
         return view('admin/dashboard', [
             'title'    => 'Dashboard | SipArsip',
